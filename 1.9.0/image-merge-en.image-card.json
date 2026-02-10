@@ -1,0 +1,14 @@
+{
+  "$schema": "../scripts/image-card.schema.json",
+  "subtitle": "Merge Material + Max Texture Size",
+  "pill": { "text": "AAO 1.9" },
+  "image": {
+    "path": "image-merge-en.png",
+    "fit": "cover",
+    "dim": 0.18
+  },
+  "overlayCaption": {
+    "text": "Merge Material (supports lilToon / ToonStandard)",
+    "position": "bottomLeft"
+  }
+}

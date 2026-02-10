@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vpm.anatawa12.com/avatar-optimizer/.tweet/assets/embedded-image-overview.schema.json",
+  "title": "Embedded image card SVG input (overview-like)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "image"],
+  "properties": {
+    "title": {"type": "string", "minLength": 1},
+    "subtitle": {"type": "string"},
+    "pill": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "text": {"type": "string"},
+        "color": {"type": "string", "default": "#8ED1C2"}
+      }
+    },
+    "footer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "url"],
+      "properties": {
+        "label": {"type": "string"},
+        "url": {"type": "string"}
+      }
+    },
+    "image": {
+      "description": "Base image (PNG recommended) to place inside the card.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "fit": {"type": "string", "enum": ["cover", "contain", "stretch"], "default": "cover"},
+        "cornerRadius": {"type": "number", "default": 18},
+        "dim": {"type": "number", "minimum": 0, "maximum": 1, "default": 0}
+      }
+    },
+    "overlayCaption": {
+      "description": "Optional caption overlay placed on top of the embedded image.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "text": {"type": "string"},
+        "position": {"type": "string", "enum": ["topLeft", "topRight", "bottomLeft", "bottomRight"], "default": "bottomLeft"}
+      }
+    },
+    "size": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "width": {"type": "integer", "minimum": 1, "default": 1600},
+        "height": {"type": "integer", "minimum": 1, "default": 900}
+      }
+    }
+  }
+}
+

@@ -1,0 +1,14 @@
+{
+  "$schema": "../scripts/image-card.schema.json",
+  "subtitle": "制作支援: Lint / サマリ / バグレポート",
+  "pill": { "text": "AAO 1.9" },
+  "image": {
+    "path": "image-lint-jp.png",
+    "fit": "cover",
+    "dim": 0.18
+  },
+  "overlayCaption": {
+    "text": "Linting で一般的なミスを検出",
+    "position": "bottomLeft"
+  }
+}

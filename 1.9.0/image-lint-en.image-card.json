@@ -1,0 +1,14 @@
+{
+  "$schema": "../scripts/image-card.schema.json",
+  "subtitle": "Creator support: Lint / Summary / Bug report",
+  "pill": { "text": "AAO 1.9" },
+  "image": {
+    "path": "image-lint-en.png",
+    "fit": "cover",
+    "dim": 0.18
+  },
+  "overlayCaption": {
+    "text": "Minimal linting for common mistakes",
+    "position": "bottomLeft"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "../scripts/overview.schema.json",
+  "lang": "en",
+  "title": "AAO: Avatar Optimizer 1.9.0",
+  "subtitle": "Thanks for waiting! Feature release is here!",
+  "footer": {
+    "label": "changelog",
+    "url": "https://vpm.anatawa12.com/avatar-optimizer/en/docs/changelog/#1.9.0"
+  },
+  "pill": {
+    "text": "Highlights"
+  },
+  "bullets": [
+    "Stronger Animator optimizations",
+    "Smarter Auto Freeze BlendShapes",
+    "Auto-merge PhysBones",
+    "Remove Mesh + Basic Mesh support",
+    "Merge Material + Max Texture Size",
+    "Linting / Results Summary / bug-report tools"
+  ]
+}
+

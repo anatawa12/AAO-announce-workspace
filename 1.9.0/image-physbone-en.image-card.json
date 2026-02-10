@@ -1,0 +1,14 @@
+{
+  "$schema": "../scripts/image-card.schema.json",
+  "subtitle": "PhysBone auto-merge when nothing is grabbable",
+  "pill": { "text": "AAO 1.9" },
+  "image": {
+    "path": "image-physbone-en.png",
+    "fit": "cover",
+    "dim": 0.18
+  },
+  "overlayCaption": {
+    "text": "Auto-merge when nothing is grabbable",
+    "position": "bottomLeft"
+  }
+}

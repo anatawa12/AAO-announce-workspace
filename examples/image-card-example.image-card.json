@@ -1,0 +1,16 @@
+{
+  "$schema": "../scripts/image-card.schema.json",
+  "title": "Merge Material",
+  "subtitle": "Multiple materials -> one + Max Texture Size",
+  "pill": { "text": "AAO 1.9" },
+  "image": {
+    "path": "image-card-example.png",
+    "fit": "cover",
+    "cornerRadius": 18,
+    "dim": 0.15
+  },
+  "overlayCaption": {
+    "text": "Before -> After",
+    "position": "bottomLeft"
+  }
+}

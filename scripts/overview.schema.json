@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vpm.anatawa12.com/avatar-optimizer/.tweet/assets/overview.schema.json",
+  "title": "AAO announcement overview image input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "subtitle", "bullets"],
+  "properties": {
+    "lang": {
+      "type": "string",
+      "enum": ["jp", "en"],
+      "description": "Optional language hint (not required for rendering)."
+    },
+    "title": {"type": "string"},
+    "subtitle": {"type": "string"},
+    "pill": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "text": {"type": "string", "default": "Highlights"}
+      }
+    },
+    "footer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "url"],
+      "properties": {
+        "label": {"type": "string"},
+        "url": {"type": "string"}
+      }
+    },
+    "bullets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string"}
+    }
+  }
+}
+

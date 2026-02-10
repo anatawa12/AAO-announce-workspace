@@ -1,0 +1,13 @@
+
+- BlendTreeの最適化が賢くなったよ
+- BlendShapeの自動Freezeが強化されたよ
+- 持てないPhysBoneがあったら自動でマージするよ
+- Multi Pass RenderingのLintingを追加したよ
+- Remove Mesh系コンポーネントがBasic Meshに対応したよ
+- マテリアル統合コンポーネントが新しくなったよ。結果としてlilToonとかも対応したよ
+- テクスチャのサイズを制限するコンポーネントを追加したよ
+- vrc physboneのEndBoneをEndpoint Positionに置き換えるコンポーネントを追加したよ
+- NDMFプラットフォームサポートの実験的対応を追加したよ
+- 公開APIが増えたよ
+- 最適化の概要をコンソールに表示するようにしたよ
+- バグレポート用のデータ収集ウィンドウを追加したよ

@@ -1,0 +1,14 @@
+{
+  "$schema": "../scripts/image-card.schema.json",
+  "subtitle": "Animator optimizations",
+  "pill": { "text": "AAO 1.9" },
+  "image": {
+    "path": "image-animator-en.png",
+    "fit": "cover",
+    "dim": 0.18
+  },
+  "overlayCaption": {
+    "text": "Entry/Exit -> 1D BlendTree support expanded",
+    "position": "bottomLeft"
+  }
+}

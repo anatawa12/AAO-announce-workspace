@@ -1,0 +1,14 @@
+{
+  "$schema": "../scripts/image-card.schema.json",
+  "subtitle": "Remove Mesh が Basic Mesh にも対応",
+  "pill": { "text": "AAO 1.9" },
+  "image": {
+    "path": "image-removemesh-jp.png",
+    "fit": "cover",
+    "dim": 0.18
+  },
+  "overlayCaption": {
+    "text": "Basic Mesh も一部対応",
+    "position": "bottomLeft"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "../scripts/image-card.schema.json",
+  "subtitle": "Remove Mesh now supports Basic Meshes",
+  "pill": { "text": "AAO 1.9" },
+  "image": {
+    "path": "image-removemesh-en.png",
+    "fit": "cover",
+    "dim": 0.18
+  },
+  "overlayCaption": {
+    "text": "Basic Mesh support (some cases)",
+    "position": "bottomLeft"
+  }
+}
