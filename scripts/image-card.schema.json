@@ -4,16 +4,16 @@
   "title": "Embedded image card SVG input (overview-like)",
   "type": "object",
   "additionalProperties": false,
-  "required": ["title", "image"],
+  "required": ["subtitle"],
   "properties": {
-    "title": {"type": "string", "minLength": 1},
-    "subtitle": {"type": "string"},
+    "title": { "type": "string", "minLength": 1 },
+    "subtitle": { "type": "string" },
     "pill": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "text": {"type": "string"},
-        "color": {"type": "string", "default": "#8ED1C2"}
+        "text": { "type": "string" },
+        "color": { "type": "string", "default": "#8ED1C2" }
       }
     },
     "footer": {
@@ -21,39 +21,109 @@
       "additionalProperties": false,
       "required": ["label", "url"],
       "properties": {
-        "label": {"type": "string"},
-        "url": {"type": "string"}
+        "label": { "type": "string" },
+        "url": { "type": "string" }
       }
     },
-    "image": {
-      "description": "Base image (PNG recommended) to place inside the card.",
+    "layout": {
+      "type": "string",
+      "enum": ["single", "split", "triple"],
+      "default": "single",
+      "description": "Layout type. `single` places a single image; `split` places left/right comparison; `triple` places left/mid comparison plus settings on the right."
+    },
+    "image": { "$ref": "#/$defs/imageSpec" },
+    "compare": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["path"],
       "properties": {
-        "path": {"type": "string", "minLength": 1},
-        "fit": {"type": "string", "enum": ["cover", "contain", "stretch"], "default": "cover"},
-        "cornerRadius": {"type": "number", "default": 18},
-        "dim": {"type": "number", "minimum": 0, "maximum": 1, "default": 0}
+        "left": { "$ref": "#/$defs/imageSpec" },
+        "right": { "$ref": "#/$defs/imageSpec" },
+        "gap": { "type": "number", "default": 16 },
+        "arrows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "offsetX": { "type": "number", "default": 0 },
+              "offsetY": { "type": "number", "default": 0 },
+              "scale": { "type": "number", "default": 1 },
+              "color": { "type": "string", "default": "#ffffff" }
+            }
+          }
+        }
       }
     },
+    "settings": { "$ref": "#/$defs/imageSpec" },
     "overlayCaption": {
       "description": "Optional caption overlay placed on top of the embedded image.",
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "text": {"type": "string"},
-        "position": {"type": "string", "enum": ["topLeft", "topRight", "bottomLeft", "bottomRight"], "default": "bottomLeft"}
+        "text": { "type": "string" },
+        "position": { "type": "string", "enum": ["topLeft", "topRight", "bottomLeft", "bottomRight"], "default": "bottomLeft" }
       }
     },
     "size": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "width": {"type": "integer", "minimum": 1, "default": 1600},
-        "height": {"type": "integer", "minimum": 1, "default": 900}
+        "width": { "type": "integer", "minimum": 1, "default": 1600 },
+        "height": { "type": "integer", "minimum": 1, "default": 900 }
       }
+    },
+    "output": { "type": "string", "minLength": 1, "description": "Optional when running via CLI with -o/--output; otherwise used as default output path." }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "layout": { "const": "single" } } },
+      "then": {
+        "required": ["image"]
+      }
+    },
+    {
+      "if": { "properties": { "layout": { "const": "split" } } },
+      "then": {
+        "required": ["compare"],
+        "properties": {
+          "compare": {
+            "type": "object",
+            "required": ["left", "right"]
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "layout": { "const": "triple" } } },
+      "then": {
+        "required": ["compare", "settings"],
+        "properties": {
+          "compare": {
+            "type": "object",
+            "required": ["left", "right"]
+          },
+          "settings": { "type": "object" }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "imageSpec": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["path"],
+          "properties": {
+            "path": { "type": "string", "minLength": 1 },
+            "fit": { "type": "string", "enum": ["cover", "contain", "stretch"], "default": "cover" },
+            "cornerRadius": { "type": "number", "default": 18 },
+            "dim": { "type": "number", "minimum": 0, "maximum": 1, "default": 0 },
+            "embed": { "type": "boolean", "default": false }
+          }
+        }
+      ]
     }
   }
 }
-

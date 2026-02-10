@@ -7,8 +7,8 @@
     "fit": "cover",
     "dim": 0.18
   },
-  "overlayCaption": {
-    "text": "Basic Mesh も一部対応",
-    "position": "bottomLeft"
+  "footer": {
+    "text": "By BlendShape は Basic Mesh に対応しません",
+    "position": "bottom"
   }
 }

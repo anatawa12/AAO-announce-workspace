@@ -28,23 +28,50 @@ import {
 } from "./svg-common.ts";
 
 // ---- Config ----
+type ImageSpec = string | {
+  path: string;
+  fit?: "cover" | "contain" | "stretch";
+  cornerRadius?: number;
+  dim?: number;
+  /** If true, embed the image bytes as a data URI instead of referencing by relative path */
+  embed?: boolean;
+};
+
+type NormalizedImageSpec = {
+  path: string;
+  fit?: "cover" | "contain" | "stretch";
+  cornerRadius?: number;
+  dim?: number;
+  embed?: boolean;
+};
+
+const normalizeImageSpec = (spec: ImageSpec): NormalizedImageSpec => {
+  return typeof spec === "string" ? { path: spec } : spec;
+};
+
+const getImagePath = (spec?: ImageSpec): string | undefined => {
+  if (!spec) return undefined;
+  return typeof spec === "string" ? spec : spec.path;
+};
+
 type Config = {
   // title is kept for backward compatibility but no longer rendered
   title?: string;
   subtitle?: string;
   pill?: { text?: string; color?: string };
   footer?: { label: string; url: string };
-  image: {
-    path: string;
-    fit?: "cover" | "contain" | "stretch";
-    cornerRadius?: number;
-    dim?: number;
-    /** If true, embed the image bytes as a data URI instead of referencing by relative path */
-    embed?: boolean;
+  layout?: "single" | "split" | "triple";
+  image?: ImageSpec;
+  compare?: {
+    left: ImageSpec;
+    right: ImageSpec;
+    gap?: number;
+    arrows?: Array<{ offsetX?: number; offsetY?: number; scale?: number; color?: string }>;
   };
+  settings?: ImageSpec;
   overlayCaption?: { text?: string; position?: "topLeft" | "topRight" | "bottomLeft" | "bottomRight" };
   size?: { width?: number; height?: number };
-  output: string;
+  output?: string;
 };
 
 // ---- Main ----
@@ -72,7 +99,21 @@ const configDir = dirname(configPath);
 
 const cfg = JSON.parse(await Deno.readTextFile(configPath)) as Config;
 
-if (!cfg?.image?.path) throw new Error("input.image.path is required");
+const layout = cfg.layout ?? "single";
+
+if (layout === "single") {
+  if (!getImagePath(cfg?.image)) throw new Error("input.image.path is required");
+} else if (layout === "split") {
+  if (!getImagePath(cfg?.compare?.left) || !getImagePath(cfg?.compare?.right)) {
+    throw new Error("input.compare.left.path and input.compare.right.path are required for split layout");
+  }
+} else if (layout === "triple") {
+  if (!getImagePath(cfg?.compare?.left) || !getImagePath(cfg?.compare?.right) || !getImagePath(cfg?.settings)) {
+    throw new Error("input.compare.left.path, input.compare.right.path, and input.settings.path are required for triple layout");
+  }
+} else {
+  throw new Error(`Unknown layout: ${layout}`);
+}
 
 const outputFromJson = cfg?.output;
 const outputPath = outputOverride ?? outputFromJson;
@@ -87,12 +128,10 @@ const outH = cfg.size?.height ?? 900;
 const outputAbs = absFrom(outputPath, Deno.cwd());
 const outputDir = dirname(outputAbs);
 
-const baseImageAbs = absFrom(cfg.image.path, configDir);
-//assertFile(baseImageAbs); // not necessary to exist at this point
-
-const baseHref = cfg.image.embed
-  ? await fileToDataUri(baseImageAbs)
-  : toPosixPath(relative(outputDir, baseImageAbs));
+const resolveImageHref = async (spec: NormalizedImageSpec) => {
+  const abs = absFrom(spec.path, configDir);
+  return spec.embed ? await fileToDataUri(abs) : toPosixPath(relative(outputDir, abs));
+};
 
 // ---- Layout (1600x900 tuned) ----
 // Reduce outer margins. Also make the bottom margin depend on footer presence.
@@ -111,39 +150,12 @@ const card = {
 // Image fills entire card
 const imgArea = { x: card.x, y: card.y, w: card.w, h: card.h };
 
-const dim = clamp(cfg.image.dim ?? 0, 0, 1);
-
-const fit = cfg.image.fit ?? "cover";
-const preserveAspectRatio = fit === "stretch"
-  ? "none"
-  : (fit === "contain" ? "xMidYMid meet" : "xMidYMid slice");
-
-const pillText = cfg.pill?.text ?? "";
-const pillColor = cfg.pill?.color ?? "#8ED1C2";
-
-const footerText = cfg.footer ? `${cfg.footer.label}: ${cfg.footer.url}` : "";
-
-// Subtitle panel (semi-transparent)
-const panelPaddingX = 18;
-const panelPaddingTop = 14;
-const panelPaddingBottom = 13;
-
-// Keep font size as-is; only tighten spacing
-const subtitleFontSize = 54;
-const subtitleLineGap = 10;
-const subtitleLines = String(cfg.subtitle).split(/\r?\n/);
-const subtitleBlockH = subtitleLines.length * subtitleFontSize + (subtitleLines.length - 1) * subtitleLineGap;
-
-const panel = {
-  x: card.x + 20,
-  y: card.y + 20,
-  w: card.w - 40,
-  h: panelPaddingTop + subtitleBlockH + panelPaddingBottom,
-  r: 22,
+const getPreserveAspectRatio = (fit?: "cover" | "contain" | "stretch") => {
+  const mode = fit ?? "cover";
+  return mode === "stretch" ? "none" : (mode === "contain" ? "xMidYMid meet" : "xMidYMid slice");
 };
 
-const subtitleX = panel.x + panelPaddingX;
-const subtitleStartY = panel.y + panelPaddingTop + Math.round(subtitleFontSize * 0.86);
+const compareGap = cfg.compare?.gap ?? 16;
 
 // Pill under panel (outside)
 const pillH = 48;
@@ -154,14 +166,11 @@ const pillMaxW = 420;
 
 // Rough text width estimate: 0.62em per char for this font weight.
 const pillFontSize = 28;
-const pillTextW = estimateTextWidth(pillText, pillFontSize);
+const pillTextW = estimateTextWidth(cfg.pill?.text ?? "", pillFontSize);
 const pillW = clamp(pillTextW + pillPadX * 2, pillMinW, pillMaxW);
 
 // Align with caption's left margin
 const capMargin = 18;
-const captionLeft = imgArea.x + capMargin;
-const pillX = captionLeft;
-const pillY = panel.y + panel.h + 8;
 
 // Overlay caption chip (on top of embedded image)
 const capText = cfg.overlayCaption?.text ?? "";
@@ -177,6 +186,130 @@ if (capText) {
   capSvg = renderCaption(capText, cap.x, boxY, cap.anchor, capOpts).svg;
 }
 
+// Subtitle panel layout
+const subtitleLines = cfg.subtitle.split("\n");
+const subtitleFontSize = 54;
+const subtitleLineGap = 10;
+const subtitlePadX = 28;
+const subtitlePadY = 18;
+const subtitleTextW = Math.max(...subtitleLines.map((line) => estimateTextWidth(line, subtitleFontSize)), 0);
+const panelW = clamp(subtitleTextW + subtitlePadX * 2, 360, card.w - capMargin * 2);
+const panelH = subtitlePadY * 2 + subtitleLines.length * subtitleFontSize + (subtitleLines.length - 1) * subtitleLineGap;
+const panel = {
+  x: card.x + 34,
+  y: card.y + 30,
+  w: panelW,
+  h: panelH,
+  r: 22,
+};
+const subtitleX = panel.x + subtitlePadX;
+const subtitleStartY = panel.y + subtitlePadY + subtitleFontSize * 0.9;
+
+// Place pill just below subtitle panel
+const pillX = panel.x;
+const pillY = panel.y + panel.h + 8;
+
+const footerText = cfg.footer
+  ? `${cfg.footer.label ?? ""} ${cfg.footer.url ?? ""}`.trim()
+  : "";
+
+type ImageBlock = { id: string; area: { x: number; y: number; w: number; h: number }; spec: NormalizedImageSpec; radius: number };
+const imageBlocks: ImageBlock[] = [];
+
+if (layout === "single" && cfg.image) {
+  const image = normalizeImageSpec(cfg.image);
+  imageBlocks.push({ id: "imgClip", area: imgArea, spec: image, radius: image.cornerRadius ?? card.r });
+} else if (layout === "split" && cfg.compare) {
+  const leftW = Math.floor((card.w - compareGap) / 2);
+  const rightW = card.w - compareGap - leftW;
+  const leftImage = normalizeImageSpec(cfg.compare.left);
+  const rightImage = normalizeImageSpec(cfg.compare.right);
+  imageBlocks.push({
+    id: "imgLeft",
+    area: { x: card.x, y: card.y, w: leftW, h: card.h },
+    spec: leftImage,
+    radius: leftImage.cornerRadius ?? 20,
+  });
+  imageBlocks.push({
+    id: "imgRight",
+    area: { x: card.x + leftW + compareGap, y: card.y, w: rightW, h: card.h },
+    spec: rightImage,
+    radius: rightImage.cornerRadius ?? 20,
+  });
+} else if (layout === "triple" && cfg.compare && cfg.settings) {
+  const colW = Math.floor((card.w - compareGap * 2) / 3);
+  const rightW = card.w - compareGap * 2 - colW * 2;
+  const leftImage = normalizeImageSpec(cfg.compare.left);
+  const rightImage = normalizeImageSpec(cfg.compare.right);
+  const settingsImage = normalizeImageSpec(cfg.settings);
+  imageBlocks.push({
+    id: "imgLeft",
+    area: { x: card.x, y: card.y, w: colW, h: card.h },
+    spec: leftImage,
+    radius: leftImage.cornerRadius ?? 20,
+  });
+  imageBlocks.push({
+    id: "imgMid",
+    area: { x: card.x + colW + compareGap, y: card.y, w: colW, h: card.h },
+    spec: rightImage,
+    radius: rightImage.cornerRadius ?? 20,
+  });
+  imageBlocks.push({
+    id: "imgRight",
+    area: { x: card.x + colW * 2 + compareGap * 2, y: card.y, w: rightW, h: card.h },
+    spec: settingsImage,
+    radius: settingsImage.cornerRadius ?? 20,
+  });
+}
+
+const clipDefs = await Promise.all(imageBlocks.map(async (block) => {
+  return `<clipPath id="${block.id}">
+      <rect x="${block.area.x}" y="${block.area.y}" width="${block.area.w}" height="${block.area.h}" rx="${block.radius}"/>
+    </clipPath>`;
+}));
+
+const imageSvgs = await Promise.all(imageBlocks.map(async (block) => {
+  const href = await resolveImageHref(block.spec);
+  const preserveAspectRatio = getPreserveAspectRatio(block.spec.fit);
+  const dim = clamp(block.spec.dim ?? 0, 0, 1);
+  return `
+  <g clip-path="url(#${block.id})">
+    <image href="${escapeHref(href)}" x="${block.area.x}" y="${block.area.y}" width="${block.area.w}" height="${block.area.h}" preserveAspectRatio="${preserveAspectRatio}"/>
+    ${dim > 0 ? `<rect x="${block.area.x}" y="${block.area.y}" width="${block.area.w}" height="${block.area.h}" fill="#000" opacity="${dim.toFixed(3)}"/>` : ""}
+  </g>`;
+}));
+
+const arrowSvg = (() => {
+  const arrows = cfg.compare?.arrows ?? [];
+  if (arrows.length === 0 || layout === "single") return "";
+
+  const baseCenterX = card.x + (card.w / 2);
+  const baseCenterY = card.y + (card.h / 2);
+
+  const renderArrow = (centerX: number, centerY: number, scale: number, color: string) => {
+    const arrowW = 120 * scale;
+    const arrowStroke = 8 * scale;
+    const x1 = centerX - arrowW / 2;
+    const x2 = centerX + arrowW / 2;
+    const y = centerY;
+    const head = 22 * scale;
+
+    return `
+  <g filter="url(#textShadow)">
+    <line x1="${x1}" y1="${y}" x2="${x2 - head}" y2="${y}" stroke="${escapeAttr(color)}" stroke-width="${arrowStroke}" stroke-linecap="round"/>
+    <path d="M ${x2 - head} ${y - head} L ${x2} ${y} L ${x2 - head} ${y + head} Z" fill="${escapeAttr(color)}"/>
+  </g>`;
+  };
+
+  return arrows.map((arrow) => {
+    const scale = arrow.scale ?? 1;
+    const color = arrow.color ?? "#ffffff";
+    const centerX = baseCenterX + (arrow.offsetX ?? 0);
+    const centerY = baseCenterY + (arrow.offsetY ?? 0);
+    return renderArrow(centerX, centerY, scale, color);
+  }).join("\n");
+})();
+
 const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${outW}" height="${outH}" viewBox="0 0 ${outW} ${outH}">
   <defs>
@@ -190,9 +323,7 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
     <filter id="textShadow" x="-50%" y="-50%" width="200%" height="200%">
       <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#000" flood-opacity="0.75"/>
     </filter>
-    <clipPath id="imgClip">
-      <rect x="${imgArea.x}" y="${imgArea.y}" width="${imgArea.w}" height="${imgArea.h}" rx="${card.r}"/>
-    </clipPath>
+${clipDefs.join("\n")}
     <style>
       .subtitle { font: 800 54px "Gen Jyuu Gothic", sans-serif; fill: #e9eefc; }
       .pill { font: 800 28px "Gen Jyuu Gothic", sans-serif; fill: #0b1220; }
@@ -204,10 +335,9 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
   <rect x="0" y="0" width="${outW}" height="${outH}" fill="url(#bg)"/>
 
   <!-- Card image (fills whole card) -->
-  <g clip-path="url(#imgClip)">
-    <image href="${escapeHref(baseHref)}" x="${imgArea.x}" y="${imgArea.y}" width="${imgArea.w}" height="${imgArea.h}" preserveAspectRatio="${preserveAspectRatio}"/>
-    ${dim > 0 ? `<rect x="${imgArea.x}" y="${imgArea.y}" width="${imgArea.w}" height="${imgArea.h}" fill="#000" opacity="${dim.toFixed(3)}"/>` : ""}
-  </g>
+${imageSvgs.join("\n")}
+
+${arrowSvg}
 
   <!-- Subtitle panel -->
   <rect x="${panel.x}" y="${panel.y}" width="${panel.w}" height="${panel.h}" rx="${panel.r}" fill="#3A3A3A" opacity="0.78" filter="url(#shadow)"/>
@@ -218,14 +348,14 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
   }).join("\n  ")}
   </g>
 
-  ${pillText ? `
-  <rect x="${pillX}" y="${pillY}" width="${pillW}" height="${pillH}" rx="${pillRx}" fill="${escapeAttr(pillColor)}"/>
-  <text x="${pillX + pillW / 2}" y="${pillY + 34}" text-anchor="middle" class="pill">${escapeXml(pillText)}</text>
+  ${cfg.pill?.text ? `
+  <rect x="${pillX}" y="${pillY}" width="${pillW}" height="${pillH}" rx="${pillRx}" fill="${escapeAttr(cfg.pill.color ?? "#8ED1C2")}"/>
+  <text x="${pillX + pillW / 2}" y="${pillY + 34}" text-anchor="middle" class="pill">${escapeXml(cfg.pill.text)}</text>
   ` : ""}
 
   ${capSvg}
 
-  ${footerText ? `<text x="110" y="${outH - 35}" class="footer">${escapeXml(footerText)}</text>` : ""}
+  ${cfg.footer ? `<text x="110" y="${outH - 35}" class="footer">${escapeXml(footerText)}</text>` : ""}
 </svg>
 `;
 

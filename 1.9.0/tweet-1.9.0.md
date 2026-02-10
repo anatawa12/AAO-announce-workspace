@@ -15,9 +15,9 @@
 #AvatarOptimizer v1.9.0 をリリースしました！
 
 主な新機能👇
-- Animator最適化がさらに強化
 - 自動Freeze BlendShapeが強化
 - Merge Material / Max Texture Size
+- Animator最適化がさらに強化
 
 詳しくはこちら:
 https://vpm.anatawa12.com/avatar-optimizer/ja/docs/changelog/#1.9.0
@@ -30,15 +30,15 @@ Thanks for waiting!
 I've released #AvatarOptimizer v1.9.0!
 
 Key updates:
-- Stronger Animator optimizations
-- Better Auto Freeze BlendShapes
+- Improved Auto Freeze for BlendShapes
 - Merge Material + Max Texture Size
+- Stronger Animator optimizations
 
 See details here:
 https://vpm.anatawa12.com/avatar-optimizer/en/docs/changelog/#1.9.0
 ```
 
-Image 1 idea:
+Image idea:
 - Title: "AAO: Avatar Optimizer 1.9.0"
 - Big subtitle: "Thanks for waiting!" / "おまたせしました！" (small)
 - 6-7 bullets (this is where we can include what didn't fit in the tweet text):
@@ -53,59 +53,25 @@ Image 1 idea:
 
 ---
 
-### Tweet 2 (Feature: Animator Optimizer upgrades) + Image 2
+### Tweet 2 (Feature: Auto Freeze BlendShape improvements) + Image 3
 
 JP:
 ```text
-【Animator最適化がさらに強化】
-AAO: Avatar Optimizer 1.9 では Animator Optimizer(Trace and Optimize) に新しい最適化が追加され、
-毎フレーム計算される遷移数を減らせる見込みです。
+【BlendShapeの自動削除がさらに強化】
+重みが 0〜1 の間でアニメーションするレイヤーがあっても、BlendShapeを削減できるようになりました！
 
-また、Entry/Exit->1D BlendTree最適化がより多くの条件・構成に対応しました。
-（Linear Entry-Exit / Greater・Less・Float条件 / Motion Time など）
-```
-
-EN:
-```text
-[Animator optimizations]
-AAO: Avatar Optimizer 1.9 adds new optimizations to the Animator Optimizer (Trace and Optimize),
-expected to reduce transitions evaluated every frame.
-
-Entry/Exit -> 1D BlendTree optimization also supports more patterns/conditions.
-```
-
-Image 2 idea:
-- Prefer a simple "before -> after" diagram:
-  - Left: crowded Animator graph (many states/transitions)
-  - Right: simplified graph with Entry/Exit style optimization (fewer transitions)
-- Small callouts (keep text minimal):
-  - "Complete Graph -> Entry/Exit"
-  - "Entry/Exit -> 1D BlendTree"
-
----
-
-### Tweet 3 (Feature: Auto Freeze BlendShape improvements) + Image 3
-
-JP:
-```text
-【BlendShapeの自動Freezeが強化】
-重みが 0〜1 の間でアニメーションするレイヤーがあっても、
-条件によってはFreezeできるケースが増えました。
-
-これまで「Freezeできない」ことがあったアバターでも、
-メッシュ・BlendShapeの負荷を減らせる可能性があります。
+これまで削除されなかったアバターでも、BlendShapeの負荷が減るようになります！
 ```
 
 EN:
 ```text
 [Auto Freeze BlendShapes got smarter]
-AAO can now freeze BlendShapes even when they're animated in layers whose weight is between 0 and 1
-(in more cases than before).
+AAO can now freeze BlendShapes even when a layer's weight is animated between 0 and 1!
 
-This can reduce mesh/BlendShape cost on avatars that previously couldn't be frozen.
+More avatars can benefit from BlendShape reduction, even those that couldn't be optimized before!
 ```
 
-Image 3 idea:
+Image idea:
 - Inspector screenshot of Auto Freeze BlendShape settings
 - A tiny overlay caption:
   - JP: "weight 0..1 のレイヤーがあっても対応ケース増"
@@ -114,26 +80,21 @@ Image 3 idea:
 
 ---
 
-### Tweet 4 (Feature: PhysBone auto-merge when not grabbable) + Image 4
+### Tweet 3 (Feature: PhysBone auto-merge when not grabbable) + Image 4
 
 JP:
 ```text
 【PhysBoneの自動マージがより便利に】
-掴める(Grabbing) PhysBone が検出されない場合、
-AAO が自動で PhysBone をマージできるようになりました。
-
-「掴みギミックが無い髪・服」などで設定が楽になります。
+掴めない PhysBone をAAO が自動的にマージするようになりました！
 ```
 
 EN:
 ```text
-[PhysBone auto-merge when nothing is grabbable]
-If AAO doesn't detect any "grabbable" PhysBone, it can now automatically merge PhysBones.
-
-This helps for hair/clothes setups where you don't use grabbing features.
+[PhysBone auto-merge when not grabbable]
+AAO can now automatically merge PhysBones that aren't grabbable!
 ```
 
-Image 4 idea:
+Image idea:
 - Hierarchy screenshot:
   - Before: many PhysBone components
   - After: merged PhysBone (1 component)
@@ -143,27 +104,22 @@ Image 4 idea:
 
 ---
 
-### Tweet 5 (Feature: Remove Mesh supports Basic Mesh) + Image 5
+### Tweet 4 (Feature: Remove Mesh supports Basic Mesh) + Image 5
 
 JP:
 ```text
 【Remove Mesh が Basic Mesh にも対応】
-Remove Mesh By Mask などの Remove Mesh 系コンポーネントが、
-SkinnedMesh だけでなく Basic Mesh でも一部対応しました。
-
-（※ BlendShape を使う Remove Mesh By BlendShape は対象外です）
+Remove Mesh By Mask, Remove Mesh By Box などの Remove Mesh 系コンポーネントが、
+SkinnedMesh だけでなく Basic Mesh でも使えるようになりました！
 ```
 
 EN:
 ```text
 [Remove Mesh now supports Basic Meshes]
-Remove Mesh components (e.g. Remove Mesh By Mask) now work on some Basic Meshes too,
-not only Skinned Mesh Renderers.
-
-(Note: Remove Mesh By BlendShape is still SkinnedMesh-only.)
+Remove Mesh components such as Remove Mesh By Mask and Remove Mesh By Box now work on some Basic Meshes too, not only on Skinned Mesh Renderers.
 ```
 
-Image 5 idea:
+Image idea:
 - Screenshot showing Mesh Renderer (basic mesh) with a Remove Mesh component working
 - If possible, show mask/preview overlay
 - Caption:
@@ -172,29 +128,27 @@ Image 5 idea:
 
 ---
 
-### Tweet 6 (Feature: New Merge Material + Max Texture Size) + Image 6
+### Tweet 5 (Feature: New Merge Material + Max Texture Size)
 
 JP:
 ```text
 【マテリアル統合が新しく】
-Merge ToonLit Material の後継として「Merge Material」コンポーネントを追加しました。
+Merge ToonLit Material を刷新して「Merge Material」コンポーネントを追加しました！
 複数マテリアルを1つにまとめ、lilToon / ToonStandard など幅広いシェーダーに対応します。
-（Merge ToonLit Material は非推奨。次のメジャーで削除予定です）
-
-さらに、テクスチャサイズを制限する Max Texture Size も追加しました。
+（Merge ToonLit Material は非推奨となり、遠い将来削除される予定です）
 ```
 
 EN:
 ```text
-[Merge Material + Max Texture Size]
-New "Merge Material" merges multiple materials into one and supports many shaders
-(incl. lilToon / ToonStandard).
+[Revised Merging Materials]
+We revamped Merge ToonLit Material and added the new "Merge Material" component!
 
-Merge ToonLit Material is deprecated (removed in the next major version).
-Also new: Max Texture Size.
+This component supports many shaders including lilToon and ToonStandard.
+
+(Merge ToonLit Material is deprecated and will be removed in the distant future)
 ```
 
-Image 6 idea:
+Image idea:
 - Before/after material slots:
   - Before: multiple material slots
   - After: single merged material
@@ -206,36 +160,103 @@ Image 6 idea:
 
 ---
 
-### Tweet 7 (Feature: Linting + Metrics + Bug report window + APIs) + Image 7
+### Tweet 6 (Feature: Animator Optimizer upgrades) + Image 2
 
 JP:
 ```text
-【制作支援: Lint / サマリ / バグレポート】
-AAO がパフォーマンスを落としやすいミスを最低限検出する Linting を追加しました。
-（現状は「同一マテリアルの多重Pass」などを検出）
+【Animator最適化がさらに強化】
+AAO: Avatar Optimizer 1.9.0 では Entry/Exit -> 1D BlendTree が強化されました！
 
-また、最適化結果のサマリをコンソールに表示(既定ON)し、
-バグ報告向けの「データ収集ウィンドウ」も追加しました。
-
-開発者向けには RemoveMeshByMask のComponent APIや MergePhysBone の公開APIなども増えています。
+Motion Timeの対応追加や、直線的なEntry/Exitの対応、条件におけるGreater・Lessの対応など、より多くの条件・構成に対応しています。
 ```
 
 EN:
 ```text
-[Creator support]
-AAO now does minimal linting to detect common performance-killing mistakes
-(e.g. duplicated multi-pass rendering with the same material).
+[Animator optimizations]
+AAO: Avatar Optimizer 1.9.0 has stronger Entry/Exit -> 1D BlendTree optimizations!
 
-It also prints an optimization summary and adds a data-collection window for bug reports.
+It now supports Motion Time in states (when shared across states), linear Entry/Exit patterns, and Greater/Less transition conditions.
 ```
 
-Image 7 idea:
+Image idea:
+- Prefer a simple "before -> after" diagram:
+  - Left: crowded Animator graph (many states/transitions)
+  - Right: simplified graph with Entry/Exit style optimization (fewer transitions)
+- Small callouts (keep text minimal):
+  - "Complete Graph -> Entry/Exit"
+  - "Entry/Exit -> 1D BlendTree"
+
+---
+
+### Tweet 7 (Feature: Max Texture Size)
+
+JP:
+```text
+【テクスチャ最大サイズ制限機能追加】
+新たに Max Texture Size コンポーネントを追加しました！
+
+指定したサイズを超えるテクスチャを、効率的に縮小することで、VRAM使用量を削減します！
+```
+
+EN:
+```text
+[New Max Texture Size component]
+We added the Max Texture Size component!
+
+Max Texture Size component efficiently downsizes textures that exceed the specified size, reducing VRAM usage!
+```
+
+Image idea:
+- Inspector screenshot of Max Texture Size component, with new / old size settings
+- Optional: before/after texture size comparison (small)
+
+### Tweet 8 (Feature: Linting + Metrics)
+
+JP:
+```text
+【ミスの検出と最適化結果表示】
+比較的多くあるアバターの設定ミスを検出する機能を追加しました！
+
+また、最適化結果のサマリが表示されるようになり、AAOの効果が一目でわかるようになりました。
+```
+
+EN:
+```text
+[Detecting mistakes + showing optimization results]
+We added features to detect common avatar configuration mistakes and to show an optimization summary, making AAO's effects easy to see at a glance.
+```
+
+Image idea:
 - 2-panel image works well:
   1) Console screenshot: optimization summary
-  2) Bug-report data collection window
+  2) Linting warning in inspector or console
 - A small note:
-  - JP: "Linting でありがちなミスも検出"
-  - EN: "Minimal linting for common mistakes"
+  - JP: "設定ミスの検出機能追加"
+  - EN: "Detect common configuration mistakes"
+
+### Tweet 9 (Feature: Bug report window + APIs)
+
+JP:
+```text
+【バグ報告支援機能追加】
+バグ報告で使用するデータ収集ウィンドウを追加しました。
+不具合報告時に必要な情報を簡単に収集できます。
+AAOのバグ報告時に使用していただけるとありがたいです。
+```
+
+EN:
+```text
+[Bug report support feature]
+We added a "Bug Report Helper" that collects necessary data for bug reports.
+It makes it easy to collect necessary information when reporting issues.
+It would be helpful if you could use it when reporting AAO bugs.
+```
+
+Image idea:
+- Screenshot of Bug Report Helper window
+- Small caption:
+  - JP: "バグ報告用データ収集ウィンドウ追加"
+  - EN: "Bug report data collection window added"
 
 ---
 
@@ -243,7 +264,7 @@ Image 7 idea:
 
 JP:
 ```text
-これらの新機能に加えて、各種バグ修正も含まれます。
+これらの新機能に加えて、各種バグ修正や、いくつかのAPI追加が含まれます
 
 不具合かも？と思ったら NDMF Discord などで気軽に連絡ください！
 NDMF Discord: https://discord.gg/dV4cVpewmM
@@ -251,7 +272,7 @@ NDMF Discord: https://discord.gg/dV4cVpewmM
 
 EN:
 ```text
-In addition to features, this release includes various bug fixes.
+In addition to features, this release includes various bug fixes and some API additions.
 
 If something feels off, please reach out on the NDMF Discord!
 NDMF Discord: https://discord.gg/dV4cVpewmM

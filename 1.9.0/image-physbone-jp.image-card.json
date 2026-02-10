@@ -2,13 +2,19 @@
   "$schema": "../scripts/image-card.schema.json",
   "subtitle": "PhysBoneの自動マージがより便利に",
   "pill": { "text": "AAO 1.9" },
-  "image": {
-    "path": "image-physbone-jp.png",
-    "fit": "cover",
-    "dim": 0.18
-  },
   "overlayCaption": {
-    "text": "掴み要素が無い PhysBone は自動マージ",
+    "text": "掴めない場合にはマージして減らします",
     "position": "bottomLeft"
+  },
+  "layout": "split",
+  "compare": {
+    "right": "image-physbone-after.png",
+    "left": "image-physbone-before.png",
+    "arrows": [
+      {
+        "offsetY": -240,
+        "scale": 2
+      }
+    ]
   }
 }

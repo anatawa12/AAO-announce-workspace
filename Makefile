@@ -1,3 +1,5 @@
+.SECONDEXPANSION:
+
 # variables
 DENO_FLAGS=--allow-read=. --node-modules-dir=none --no-lock
 
@@ -14,13 +16,13 @@ DIRS := $(shell printf "%s\n" */ | sed 's:/$$::')
 	deno run $(DENO_FLAGS) --allow-write=$@ scripts/generate-overview-svg.ts -i $< -o $@
 
 # .image-card.json to .svg, with scripts/generate-image-card-svg.ts deno script
-%.out.svg: %.image-card.json scripts/generate-image-card-svg.ts $(wildcard %.png)
+pc := %
+%.out.svg: %.image-card.json scripts/generate-image-card-svg.ts $$(wildcard $(foreach before,.out.svg -en.out.svg -jp.out.svg,$(foreach after,.png -before.png -after.png, $$(patsubst $$(pc)$(before),$$(pc)$(after),$$@))))
 	deno run $(DENO_FLAGS) --allow-write=$@ scripts/generate-image-card-svg.ts -i $< -o $@
 
 .PHONY: $(DIRS)
-.SECONDEXPANSION:
 
-$(DIRS): $(patsubst %.overview.json,%.out.png,$(patsubst %.image-card.json,%.out.png,$(wildcard 1.9.0/*.json)))
+$(DIRS): $$(patsubst %.overview.json,%.out.png,$$(patsubst %.image-card.json,%.out.png,$$(wildcard $$@/*.json)))
 
 clean:
 	rm -f */*.out.svg */*.out.png *.out.svg *.out.png
