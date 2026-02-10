@@ -51,7 +51,7 @@ export function b64(bytes: Uint8Array): string {
   return btoa(s);
 }
 
-const _font: opentype.Font = opentype.parse(Deno.readFileSync(fromFileUrl(import.meta.resolve("./GenJyuuGothic-Bold.ttf"))).buffer)
+const _font: opentype.Font = opentype.parse(Deno.readFileSync(fromFileUrl(import.meta.resolve("./GenJyuuGothic/GenJyuuGothic-Bold.ttf"))).buffer)
 export function estimateTextWidth(text: string, fontSize: number, opts?: { factor?: number }): number {
   if (!text) return 0;
 
