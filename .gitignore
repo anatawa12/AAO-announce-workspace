@@ -1,4 +1,5 @@
 *.out.svg
 *.out.png
+*.alt.txt
 !/examples/
 !/scripts/

@@ -8,7 +8,7 @@
 
 ### English
 
-AAO: Avatar Optimizer 1.9.0
+【AAO: Avatar Optimizer 1.9.0】
 
 Thanks for waiting!
 AAO: Avatar Optimizer v1.9.0 has been released!
@@ -34,7 +34,7 @@ NDMF Discord: https://discord.gg/dV4cVpewmM
 
 ### 日本語
 
-AAO: Avatar Optimizer 1.9.0
+【AAO: Avatar Optimizer 1.9.0】
 
 おまたせしました！
 AAO: Avatar Optimizer v1.9.0 をリリースしました！
@@ -47,7 +47,7 @@ AAO: Avatar Optimizer v1.9.0 をリリースしました！
 - 掴めるPhysBoneが無いなら PhysBone を自動マージ
 - Remove Mesh系が Basic Mesh にも一部対応
 - 新「Merge Material」（lilToon等対応）＋ Max Texture Size
-- Linting追加 / 最適化サマリ表示 / バグレポート用データ収集ウィンドウ
+- Linting追加 / 最適化結果表示 / バグレポート用データ収集ウィンドウ
 - 公開API/Component APIの拡充（RemoveMeshByMask API / MergePhysBone 公開API など）
 - 各種バグ修正
 

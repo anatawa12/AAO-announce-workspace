@@ -14,7 +14,7 @@ AAO: Avatar Optimizer v1.9.0 をリリースしました！
 - 掴める PhysBone が無い場合、PhysBone を自動マージ
 - Remove Mesh 系が Basic Mesh にも一部対応
 - 新 Merge Material（lilToon 等対応） / Max Texture Size
-- 最適化サマリ表示 & バグ報告用データ収集ウィンドウ
+- 最適化結果表示 & バグ報告用データ収集ウィンドウ
 - 各種バグ修正
 
 不具合かも？と思ったら NDMF Discord などで連絡ください。

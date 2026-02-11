@@ -3,7 +3,7 @@
   "subtitle": "Animator最適化がさらに強化",
   "pill": { "text": "AAO 1.9.0" },
   "overlayCaption": {
-    "text": "直線的なEntry/ExitパターンやGreater/Less条件に対応しました",
+    "text": "直線的なEntry/ExitパターンやGreater/Less条件、Motion Timeに対応しました。\n更に多くのAnimatorが最適化されるようになりました。",
     "position": "bottomLeft"
   },
   "layout": "split",

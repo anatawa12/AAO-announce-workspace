@@ -6,6 +6,9 @@
     "text": "Merge Material で複数のマテリアルを1つにまとめ、\nマテリアルスロット数を削減できます。\nlilToon や ToonStandard など多くのシェーダーに対応しています。\nShaderInformation API で他シェーダーの対応を追加できます。",
     "position": "bottomLeft"
   },
+  "footer": {
+    "text": "注: Merge ToonLit Material は非推奨となり、遠い将来削除予定です"
+  },
   "layout": "triple",
   "settings": "image-merge-jp-settings.png",
   "compare": {

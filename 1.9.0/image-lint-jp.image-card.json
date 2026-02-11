@@ -3,7 +3,7 @@
   "subtitle": "ミスの検出と最適化結果表示",
   "pill": { "text": "AAO 1.9.0" },
   "overlayCaption": {
-    "text": "よくある設定ミスの警告や、最適化結果のサマリが表示されるようになりました",
+    "text": "よくある設定ミスの警告や、最適化結果が表示されるようになりました",
     "position": "bottomLeft"
   },
   "layout": "split",

@@ -6,6 +6,9 @@
     "text": "Merge multiple material slots into one to reduce draw/slot count.\nSupports many shaders including lilToon and ToonStandard.\nUse ShaderInformation API to add support for other shaders.",
     "position": "bottomLeft"
   },
+  "footer": {
+    "text": "Note: Merge ToonLit Material is deprecated and will be removed in the distant future"
+  },
   "layout": "triple",
   "settings": "image-merge-en-settings.png",
   "compare": {

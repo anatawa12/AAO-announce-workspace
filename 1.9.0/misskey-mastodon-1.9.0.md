@@ -17,7 +17,7 @@
 - 掴める PhysBone が無い場合、PhysBone を自動でマージ
 - Remove Mesh 系が Basic Mesh にも一部対応
 - 新: Merge Material（lilToon / ToonStandard 等対応）＋ Max Texture Size
-- Lint 機能（よくあるパフォーマンス低下ミス検出）／最適化サマリ表示／バグ報告用データ収集ウィンドウ
+- Lint 機能（よくあるパフォーマンス低下ミス検出）／最適化結果表示／バグ報告用データ収集ウィンドウ
 - 開発者向け: RemoveMeshByMask の Component API / MergePhysBone の公開 API 等
 - 各種バグ修正
 

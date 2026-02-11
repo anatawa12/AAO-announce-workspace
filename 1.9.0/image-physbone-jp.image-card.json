@@ -1,6 +1,6 @@
 {
   "$schema": "../scripts/image-card.schema.json",
-  "subtitle": "PhysBoneの自動マージがより便利に",
+  "subtitle": "PhysBoneの自動マージが追加",
   "pill": { "text": "AAO 1.9.0" },
   "overlayCaption": {
     "text": "掴めない PhysBone を自動で統合して数を減らします",

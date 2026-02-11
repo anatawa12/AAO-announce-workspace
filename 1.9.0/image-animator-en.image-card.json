@@ -3,7 +3,7 @@
   "subtitle": "Improved Animator Optimizations",
   "pill": { "text": "AAO 1.9.0" },
   "overlayCaption": {
-    "text": "Linear Entry/Exit patterns and Greater/Less conditions are now supported.",
+    "text": "Linear Entry/Exit patterns, Greater/Less conditions, \nand Motion Time are now supported. More Animators can be optimized.",
     "position": "bottomLeft"
   },
   "layout": "split",

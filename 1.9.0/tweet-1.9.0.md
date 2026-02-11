@@ -12,10 +12,11 @@
 
 ```text
 おまたせしました！
-#AvatarOptimizer v1.9.0 をリリースしました！
+AAO: #AvatarOptimizer v1.9.0 をリリースしました！
 
 主な新機能:
-- 自動Freeze（BlendShape）の強化
+- Remove MeshのBasic Mesh対応
+- PhysBoneの自動結合
 - Merge Material / Max Texture Size
 - Animator最適化の強化
 
@@ -27,10 +28,11 @@ https://vpm.anatawa12.com/avatar-optimizer/ja/docs/changelog/#1.9.0
 
 ```text
 Thanks for waiting!
-I've released #AvatarOptimizer v1.9.0!
+I've released AAO: #AvatarOptimizer v1.9.0!
 
 Key updates:
-- Improved Auto Freeze for BlendShapes
+- Basic Mesh support for Remove Mesh
+- PhysBone auto-merge
 - Merge Material + Max Texture Size
 - Stronger Animator optimizations
 
@@ -52,6 +54,48 @@ Image idea:
 - Footer: changelog URL (short as possible)
 
 ---
+
+### Compressed tweet 1 (for 4 features with 4 images)
+
+```text
+- PhysBoneの自動マージ機能追加
+- マテリアル統合が新しく
+- テクスチャ最大サイズ制限機能追加
+また、バグ報告用のデータ収集ウィンドウを追加しました。
+不具合報告時に必要な情報を簡単に収集できます。
+AAO のバグ報告時にぜひご活用ください。
+
+詳しくはこちら => https://vpm.anatawa12.com/avatar-optimizer/ja/docs/bug-report-helper/
+
+```
+
+```text
+- Remove Mesh が Basic Mesh にも対応
+- Animator最適化がさらに強化
+- ミスの検出と最適化結果表示
+これらに加えて自動BlendShape削除強化などの新機能、各種バグ修正や、いくつかのAPI追加が含まれます。
+
+不具合かも？と思ったら NDMF Discord などで気軽に連絡ください！
+NDMF Discord: https://discord.gg/dV4cVpewmM
+```
+
+```text
+- PhysBone auto-merge when not grabbable
+- Revised Merging Materials
+- New Max Texture Size component
+We added a "Bug Report Helper" that collects necessary data for bug reports. 
+Please use it when reporting AAO bugs.
+For more: https://vpm.anatawa12.com/avatar-optimizer/ja/docs/bug-report-helper/
+```
+
+```text
+- Remove Mesh now supports Basic Meshes
+- More Animator optimizations
+- Detecting mistakes & optimization results
+More features, various bug fixes, and some API additions are also included.
+
+If something feels off, please ask us on the NDMF Discord: https://discord.gg/dV4cVpewmM
+```
 
 ### Tweet 3 (Feature: PhysBone auto-merge when not grabbable) + Image 4
 
@@ -191,7 +235,7 @@ JP:
 【ミスの検出と最適化結果表示】
 比較的多くあるアバター設定のミスを検出する機能を追加しました。
 
-また、最適化結果のサマリが表示されるようになり、AAOの効果が一目でわかるようになりました。
+また、最適化結果が表示されるようになり、AAOの効果が一目でわかるようになりました。
 ```
 
 EN:
@@ -212,7 +256,7 @@ Image idea:
 
 JP:
 ```text
-【バグ報告支援機能追加】
+【バグ報告支援機能】
 バグ報告用のデータ収集ウィンドウを追加しました。
 不具合報告時に必要な情報を簡単に収集できます。
 AAO のバグ報告時にぜひご活用ください。
