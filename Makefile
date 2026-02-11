@@ -1,5 +1,9 @@
 .SECONDEXPANSION:
 
+# dummy target to avoid exexuting first rule
+dummy:
+	@echo
+
 # variables
 DENO_FLAGS=--allow-read=. --node-modules-dir=none --no-lock
 
@@ -17,7 +21,7 @@ DIRS := $(shell printf "%s\n" */ | sed 's:/$$::')
 
 # .image-card.json to .svg, with scripts/generate-image-card-svg.ts deno script
 pc := %
-%.out.svg: %.image-card.json scripts/generate-image-card-svg.ts $$(wildcard $(foreach before,.out.svg -en.out.svg -jp.out.svg,$(foreach after,.png -before.png -after.png, $$(patsubst $$(pc)$(before),$$(pc)$(after),$$@))))
+%.out.svg: %.image-card.json scripts/generate-image-card-svg.ts $$(wildcard $(foreach before,.out.svg -en.out.svg -jp.out.svg,$(foreach after,.png -before.png -after.png -settings.png -left.png -right.png -center.png, $$(patsubst $$(pc)$(before),$$(pc)$(after),$$(filter $$(pc)$(before),$$@)))))
 	deno run $(DENO_FLAGS) --allow-write=$@ scripts/generate-image-card-svg.ts -i $< -o $@
 
 .PHONY: $(DIRS)

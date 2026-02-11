@@ -206,7 +206,7 @@ const subtitleX = panel.x + subtitlePadX;
 const subtitleStartY = panel.y + subtitlePadY + subtitleFontSize * 0.9;
 
 // Place pill just below subtitle panel
-const pillX = panel.x;
+const pillX = panel.x + subtitlePadX;
 const pillY = panel.y + panel.h + 8;
 
 const footerText = cfg.footer
@@ -283,11 +283,16 @@ const arrowSvg = (() => {
   const arrows = cfg.compare?.arrows ?? [];
   if (arrows.length === 0 || layout === "single") return "";
 
-  const baseCenterX = card.x + (card.w / 2);
   const baseCenterY = card.y + (card.h / 2);
+  const baseCenterX = (() => {
+    if (layout !== "triple") return card.x + (card.w / 2);
+    const colW = Math.floor((card.w - compareGap * 2) / 3);
+    return card.x + colW + compareGap / 2;
+  })();
+  const baseArrowW = layout === "triple" ? 80 : 120;
 
   const renderArrow = (centerX: number, centerY: number, scale: number, color: string) => {
-    const arrowW = 120 * scale;
+    const arrowW = baseArrowW * scale;
     const arrowStroke = 8 * scale;
     const x1 = centerX - arrowW / 2;
     const x2 = centerX + arrowW / 2;

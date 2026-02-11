@@ -1,14 +1,14 @@
 {
   "$schema": "../scripts/image-card.schema.json",
-  "subtitle": "Creator support: Lint / Summary / Bug report",
-  "pill": { "text": "AAO 1.9" },
-  "image": {
-    "path": "image-lint-en.png",
-    "fit": "cover",
-    "dim": 0.18
-  },
+  "subtitle": "Linting for common mistakes & Optimization Metrics",
+  "pill": { "text": "AAO 1.9.0" },
   "overlayCaption": {
-    "text": "Minimal linting for common mistakes",
+    "text": "AAO now reports common mistakes and shows optimization results.",
     "position": "bottomLeft"
+  },
+  "layout": "split",
+  "compare": {
+    "left": "image-lint-left.png",
+    "right": "image-lint-en-right.png"
   }
 }

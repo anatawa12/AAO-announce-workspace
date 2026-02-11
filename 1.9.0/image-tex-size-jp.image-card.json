@@ -1,0 +1,22 @@
+{
+  "$schema": "../scripts/image-card.schema.json",
+  "subtitle": "Max Texture Size で大きすぎるテクスチャを縮小",
+  "pill": { "text": "AAO 1.9.0" },
+  "overlayCaption": {
+    "text": "Max Texture Size コンポーネントでテクスチャの最大サイズを指定できます。\n大きすぎるテクスチャを効率的に縮小して VRAM 使用量を削減します。",
+    "position": "bottomLeft"
+  },
+  "layout": "triple",
+  "settings": "image-tex-size-jp-settings.png",
+  "compare": {
+    "left": "image-tex-size-before.png",
+    "right": "image-tex-size-after.png",
+    "arrows": [
+      {
+        "offsetY": -200,
+        "offsetX": 20,
+        "scale": 1
+      }
+    ]
+  }
+}

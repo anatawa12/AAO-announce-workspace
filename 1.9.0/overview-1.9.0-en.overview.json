@@ -12,11 +12,10 @@
   },
   "bullets": [
     "Stronger Animator optimizations",
-    "Smarter Auto Freeze BlendShapes",
+    "Improved Auto Freeze for BlendShapes",
     "Auto-merge PhysBones",
     "Remove Mesh + Basic Mesh support",
     "Merge Material + Max Texture Size",
-    "Linting / Results Summary / bug-report tools"
+    "Linting / Results summary / Bug report tools"
   ]
 }
-

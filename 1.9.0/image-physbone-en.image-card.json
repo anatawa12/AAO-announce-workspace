@@ -1,9 +1,9 @@
 {
   "$schema": "../scripts/image-card.schema.json",
   "subtitle": "PhysBone auto-merge when not grabbable",
-  "pill": { "text": "AAO 1.9" },
+  "pill": { "text": "AAO 1.9.0" },
   "overlayCaption": {
-    "text": "Automatically merges to reduce PB count when not grabbable",
+    "text": "Automatically merges PhysBones when they are not grabbable.",
     "position": "bottomLeft"
   },
   "layout": "split",
@@ -12,8 +12,8 @@
     "left": "image-physbone-before.png",
     "arrows": [
       {
-        "offsetY": -240,
-        "scale": 2
+        "offsetY": -160,
+        "scale": 1.2
       }
     ]
   }

@@ -1,0 +1,15 @@
+{
+  "$schema": "../scripts/image-card.schema.json",
+  "subtitle": "Bug Report Helper",
+  "pill": { "text": "AAO 1.9.0" },
+  "overlayCaption": {
+    "text": "The Bug Report Helper collects avatar information to simplify reporting issues.",
+    "position": "bottomLeft"
+  },
+  "footer": {
+    "label": "For more details:",
+    "url": "https://vpm.anatawa12.com/avatar-optimizer/en/docs/bug-report-helper/"
+  },
+  "layout": "single",
+  "image": "image-report-helper-en.png"
+}

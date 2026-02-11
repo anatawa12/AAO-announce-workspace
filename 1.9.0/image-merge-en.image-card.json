@@ -1,14 +1,21 @@
 {
   "$schema": "../scripts/image-card.schema.json",
-  "subtitle": "Merge Material + Max Texture Size",
-  "pill": { "text": "AAO 1.9" },
-  "image": {
-    "path": "image-merge-en.png",
-    "fit": "cover",
-    "dim": 0.18
-  },
+  "subtitle": "Merge Material: successor to Merge ToonLit",
+  "pill": { "text": "AAO 1.9.0" },
   "overlayCaption": {
-    "text": "Merge Material (supports lilToon / ToonStandard)",
+    "text": "Merge multiple material slots into one to reduce draw/slot count.\nSupports many shaders including lilToon and ToonStandard.\nUse ShaderInformation API to add support for other shaders.",
     "position": "bottomLeft"
+  },
+  "layout": "triple",
+  "settings": "image-merge-en-settings.png",
+  "compare": {
+    "left": "image-merge-before.png",
+    "right": "image-merge-after.png",
+    "arrows": [
+      {
+        "offsetY": -50,
+        "scale": 2.5
+      }
+    ]
   }
 }

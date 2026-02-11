@@ -1,14 +1,14 @@
 {
   "$schema": "../scripts/image-card.schema.json",
   "subtitle": "Remove Mesh が Basic Mesh にも対応",
-  "pill": { "text": "AAO 1.9" },
-  "image": {
-    "path": "image-removemesh-jp.png",
-    "fit": "cover",
-    "dim": 0.18
+  "pill": { "text": "AAO 1.9.0" },
+  "overlayCaption": {
+    "text": "Remove Mesh 系コンポーネントが Mesh Renderer にも対応しました。\nアクセサリなどの一部を削除しやすくなります。",
+    "position": "bottomLeft"
   },
   "footer": {
-    "text": "By BlendShape は Basic Mesh に対応しません",
-    "position": "bottom"
-  }
+    "label": "注: Remove Mesh By BlendShape は Basic Mesh に対応していません"
+  },
+  "layout": "single",
+  "image": "image-removemesh-jp.png"
 }

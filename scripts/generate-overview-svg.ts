@@ -72,7 +72,7 @@ const bulletsTopY = 380; // group translate Y
 
 // Bullets area inside card: from bulletsTopY to card bottom with some padding.
 const bulletsAreaTop = bulletsTopY;
-const bulletsAreaBottom = card.y + card.h - 40; // inside-card bottom padding
+const bulletsAreaBottom = card.y + card.h - 60; // inside-card bottom padding
 const bulletsAreaHeight = bulletsAreaBottom - bulletsAreaTop;
 
 // Bullet baseline positions are relative to group.

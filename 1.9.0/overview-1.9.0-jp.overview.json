@@ -11,12 +11,11 @@
     "text": "Highlights"
   },
   "bullets": [
-    "Animator最適化がさらに強化",
-    "自動Freeze BlendShapeが強化",
-    "PhysBoneを自動マージ",
-    "Basic MeshでもRemove Mesh対応",
-    "新Merge Material / Max Texture Size",
-    "Lint / 結果表示 / バグレポート支援機能"
+    "Animator最適化の強化",
+    "自動Freeze（BlendShape）の強化",
+    "PhysBone の自動マージ",
+    "Basic Mesh への Remove Mesh 対応（一部）",
+    "Merge Material / Max Texture Size",
+    "Lint / 結果表示 / バグ報告支援機能"
   ]
 }
-

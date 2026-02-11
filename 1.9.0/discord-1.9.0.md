@@ -1,4 +1,4 @@
-## Discord Announcement — AAO: Avatar Optimizer v1.9.0 (JP + EN)
+## Discord Announcement AAO: Avatar Optimizer v1.9.0 (JP + EN)
 
 > Notes
 > - Include the policy: "we announce feature releases on Discord."
@@ -8,18 +8,19 @@
 
 ### English
 
-【AAO: Avatar Optimizer 1.9.0】
+AAO: Avatar Optimizer 1.9.0
 
 Thanks for waiting!
 AAO: Avatar Optimizer v1.9.0 has been released!
-Details here: https://vpm.anatawa12.com/avatar-optimizer/en/docs/changelog/#1.9.0
+Details: https://vpm.anatawa12.com/avatar-optimizer/en/docs/changelog/#1.9.0
 
 Highlights:
-- Stronger Animator optimizations (Complete Graph -> Entry/Exit optimization, more Entry/Exit -> 1D BlendTree cases)
+- Stronger Animator optimizations (Complete Graph -> Entry/Exit optimization, expanded Entry/Exit -> 1D BlendTree coverage)
+  - Now supports Motion Time in states (when shared across states), linear Entry/Exit patterns, and Greater/Less transition conditions.
 - Auto Freeze BlendShapes supports more cases
 - Automatically merge PhysBones when no "grabbable" PhysBone is detected
 - Remove Mesh components now support Basic Meshes (some cases)
-- New Merge Material (lilToon / ToonStandard / others) + Max Texture Size
+- New Merge Material (lilToon / ToonStandard / others) and Max Texture Size
 - Minimal linting, optimization summary, and a data-collection window for bug reports
 - Expanded public/component APIs (RemoveMeshByMask API, MergePhysBone public API, etc.)
 - Various bug fixes
@@ -33,7 +34,7 @@ NDMF Discord: https://discord.gg/dV4cVpewmM
 
 ### 日本語
 
-【AAO: Avatar Optimizer 1.9.0】
+AAO: Avatar Optimizer 1.9.0
 
 おまたせしました！
 AAO: Avatar Optimizer v1.9.0 をリリースしました！
@@ -41,6 +42,7 @@ AAO: Avatar Optimizer v1.9.0 をリリースしました！
 
 主な新機能:
 - Animator最適化がさらに強化（Complete Graph->Entry/Exit最適化 / Entry/Exit->1D BlendTree対応拡大）
+  - Motion Time の扱い、直線的な Entry/Exit パターン、Greater / Less 条件への対応など、より多くのケースに対応できるようになりました。
 - BlendShapeの自動Freezeが強化（対応ケース増）
 - 掴めるPhysBoneが無いなら PhysBone を自動マージ
 - Remove Mesh系が Basic Mesh にも一部対応

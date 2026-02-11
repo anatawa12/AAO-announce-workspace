@@ -1,14 +1,14 @@
 {
   "$schema": "../scripts/image-card.schema.json",
   "subtitle": "Remove Mesh now supports Basic Meshes",
-  "pill": { "text": "AAO 1.9" },
-  "image": {
-    "path": "image-removemesh-en.png",
-    "fit": "cover",
-    "dim": 0.18
+  "pill": { "text": "AAO 1.9.0" },
+  "overlayCaption": {
+    "text": "Remove Mesh components now support Mesh Renderers, making it easier to remove parts of accessories.",
+    "position": "bottomLeft"
   },
   "footer": {
-    "text": "By BlendShape will not support Basic Meshes",
-    "position": "bottom"
-  }
+    "label": "Note: Remove Mesh By BlendShape does not support Basic Meshes"
+  },
+  "layout": "single",
+  "image": "image-removemesh-en.png"
 }

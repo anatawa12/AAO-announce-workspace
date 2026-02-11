@@ -1,14 +1,21 @@
 {
   "$schema": "../scripts/image-card.schema.json",
-  "subtitle": "マテリアル統合 + Max Texture Size",
-  "pill": { "text": "AAO 1.9" },
-  "image": {
-    "path": "image-merge-jp.png",
-    "fit": "cover",
-    "dim": 0.18
-  },
+  "subtitle": "Merge ToonLitの後継: Merge Material",
+  "pill": { "text": "AAO 1.9.0" },
   "overlayCaption": {
-    "text": "Merge Material (lilToon / ToonStandard 等)",
+    "text": "Merge Material で複数のマテリアルを1つにまとめ、\nマテリアルスロット数を削減できます。\nlilToon や ToonStandard など多くのシェーダーに対応しています。\nShaderInformation API で他シェーダーの対応を追加できます。",
     "position": "bottomLeft"
+  },
+  "layout": "triple",
+  "settings": "image-merge-jp-settings.png",
+  "compare": {
+    "left": "image-merge-before.png",
+    "right": "image-merge-after.png",
+    "arrows": [
+      {
+        "offsetY": -50,
+        "scale": 2.5
+      }
+    ]
   }
 }

@@ -1,0 +1,15 @@
+{
+  "$schema": "../scripts/image-card.schema.json",
+  "subtitle": "Bug Report Helper",
+  "pill": { "text": "AAO 1.9.0" },
+  "overlayCaption": {
+    "text": "Bug Report Helper はアバターの情報を収集して、バグ報告を行う際に役立ちます。",
+    "position": "bottomLeft"
+  },
+  "footer": {
+    "label": "詳細はこちら：",
+    "url": "https://vpm.anatawa12.com/avatar-optimizer/ja/docs/bug-report-helper/"
+  },
+  "layout": "single",
+  "image": "image-report-helper-jp.png"
+}

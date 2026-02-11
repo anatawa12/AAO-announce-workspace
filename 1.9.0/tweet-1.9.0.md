@@ -14,10 +14,10 @@
 おまたせしました！
 #AvatarOptimizer v1.9.0 をリリースしました！
 
-主な新機能👇
-- 自動Freeze BlendShapeが強化
+主な新機能:
+- 自動Freeze（BlendShape）の強化
 - Merge Material / Max Texture Size
-- Animator最適化がさらに強化
+- Animator最適化の強化
 
 詳しくはこちら:
 https://vpm.anatawa12.com/avatar-optimizer/ja/docs/changelog/#1.9.0
@@ -43,7 +43,7 @@ Image idea:
 - Big subtitle: "Thanks for waiting!" / "おまたせしました！" (small)
 - 6-7 bullets (this is where we can include what didn't fit in the tweet text):
   - Animator optimizations (Entry/Exit optimizations)
-  - Better Auto Freeze BlendShapes
+  - Better Auto Freeze for BlendShapes
   - Auto-merge PhysBones (when nothing is grabbable)
   - Remove Mesh now supports Basic Meshes
   - Merge Material (lilToon/ToonStandard/etc.)
@@ -53,45 +53,18 @@ Image idea:
 
 ---
 
-### Tweet 2 (Feature: Auto Freeze BlendShape improvements) + Image 3
-
-JP:
-```text
-【BlendShapeの自動削除がさらに強化】
-重みが 0〜1 の間でアニメーションするレイヤーがあっても、BlendShapeを削減できるようになりました！
-
-これまで削除されなかったアバターでも、BlendShapeの負荷が減るようになります！
-```
-
-EN:
-```text
-[Auto Freeze BlendShapes got smarter]
-AAO can now freeze BlendShapes even when a layer's weight is animated between 0 and 1!
-
-More avatars can benefit from BlendShape reduction, even those that couldn't be optimized before!
-```
-
-Image idea:
-- Inspector screenshot of Auto Freeze BlendShape settings
-- A tiny overlay caption:
-  - JP: "weight 0..1 のレイヤーがあっても対応ケース増"
-  - EN: "More cases supported (incl. layer weight 0..1)"
-- Optional: before/after of BlendShape curves removed/frozen (small)
-
----
-
 ### Tweet 3 (Feature: PhysBone auto-merge when not grabbable) + Image 4
 
 JP:
 ```text
 【PhysBoneの自動マージがより便利に】
-掴めない PhysBone をAAO が自動的にマージするようになりました！
+掴めない PhysBone をAAO が自動的にマージし、数を減らします！
 ```
 
 EN:
 ```text
 [PhysBone auto-merge when not grabbable]
-AAO can now automatically merge PhysBones that aren't grabbable!
+AAO can now automatically merge PhysBones that aren't grabbable to reduce component count.
 ```
 
 Image idea:
@@ -110,13 +83,13 @@ JP:
 ```text
 【Remove Mesh が Basic Mesh にも対応】
 Remove Mesh By Mask, Remove Mesh By Box などの Remove Mesh 系コンポーネントが、
-SkinnedMesh だけでなく Basic Mesh でも使えるようになりました！
+Skinned Mesh だけでなく Basic Mesh でも使えるようになりました！
 ```
 
 EN:
 ```text
 [Remove Mesh now supports Basic Meshes]
-Remove Mesh components such as Remove Mesh By Mask and Remove Mesh By Box now work on some Basic Meshes too, not only on Skinned Mesh Renderers.
+Remove Mesh components such as Remove Mesh By Mask and Remove Mesh By Box now work on some Mesh Renderers too, not only on Skinned Mesh Renderers.
 ```
 
 Image idea:
@@ -128,14 +101,14 @@ Image idea:
 
 ---
 
-### Tweet 5 (Feature: New Merge Material + Max Texture Size)
+### Tweet 5 (Feature: New Merge Material)
 
 JP:
 ```text
 【マテリアル統合が新しく】
 Merge ToonLit Material を刷新して「Merge Material」コンポーネントを追加しました！
 複数マテリアルを1つにまとめ、lilToon / ToonStandard など幅広いシェーダーに対応します。
-（Merge ToonLit Material は非推奨となり、遠い将来削除される予定です）
+（Merge ToonLit Material は非推奨となり、次のメジャーで削除予定です）
 ```
 
 EN:
@@ -145,7 +118,7 @@ We revamped Merge ToonLit Material and added the new "Merge Material" component!
 
 This component supports many shaders including lilToon and ToonStandard.
 
-(Merge ToonLit Material is deprecated and will be removed in the distant future)
+(Merge ToonLit Material is deprecated and will be removed in a future major release)
 ```
 
 Image idea:
@@ -160,20 +133,43 @@ Image idea:
 
 ---
 
+### Tweet 7 (Feature: Max Texture Size)
+
+JP:
+```text
+【テクスチャ最大サイズ制限機能追加】
+新たに Max Texture Size コンポーネントを追加しました！
+
+指定したサイズを超えるテクスチャを効率的に縮小し、VRAM使用量を削減します。
+```
+
+EN:
+```text
+[New Max Texture Size component]
+We added the Max Texture Size component!
+
+The Max Texture Size component efficiently downsizes textures that exceed the specified size, reducing VRAM usage.
+```
+
+Image idea:
+- Inspector screenshot of Max Texture Size component, with new / old size settings
+- Optional: before/after texture size comparison (small)
+
 ### Tweet 6 (Feature: Animator Optimizer upgrades) + Image 2
 
 JP:
 ```text
 【Animator最適化がさらに強化】
-AAO: Avatar Optimizer 1.9.0 では Entry/Exit -> 1D BlendTree が強化されました！
+AAO: Avatar Optimizer 1.9.0 では Entry/Exit -> 1D BlendTree の最適化が拡張されました！
 
-Motion Timeの対応追加や、直線的なEntry/Exitの対応、条件におけるGreater・Lessの対応など、より多くの条件・構成に対応しています。
+Motion Time の対応、直線的な Entry/Exit パターンの対応、Greater / Less 条件の対応など、
+より多くのケースに対応します。
 ```
 
 EN:
 ```text
 [Animator optimizations]
-AAO: Avatar Optimizer 1.9.0 has stronger Entry/Exit -> 1D BlendTree optimizations!
+AAO: Avatar Optimizer 1.9.0 expands Entry/Exit -> 1D BlendTree optimizations!
 
 It now supports Motion Time in states (when shared across states), linear Entry/Exit patterns, and Greater/Less transition conditions.
 ```
@@ -188,34 +184,12 @@ Image idea:
 
 ---
 
-### Tweet 7 (Feature: Max Texture Size)
-
-JP:
-```text
-【テクスチャ最大サイズ制限機能追加】
-新たに Max Texture Size コンポーネントを追加しました！
-
-指定したサイズを超えるテクスチャを、効率的に縮小することで、VRAM使用量を削減します！
-```
-
-EN:
-```text
-[New Max Texture Size component]
-We added the Max Texture Size component!
-
-Max Texture Size component efficiently downsizes textures that exceed the specified size, reducing VRAM usage!
-```
-
-Image idea:
-- Inspector screenshot of Max Texture Size component, with new / old size settings
-- Optional: before/after texture size comparison (small)
-
 ### Tweet 8 (Feature: Linting + Metrics)
 
 JP:
 ```text
 【ミスの検出と最適化結果表示】
-比較的多くあるアバターの設定ミスを検出する機能を追加しました！
+比較的多くあるアバター設定のミスを検出する機能を追加しました。
 
 また、最適化結果のサマリが表示されるようになり、AAOの効果が一目でわかるようになりました。
 ```
@@ -223,7 +197,7 @@ JP:
 EN:
 ```text
 [Detecting mistakes + showing optimization results]
-We added features to detect common avatar configuration mistakes and to show an optimization summary, making AAO's effects easy to see at a glance.
+We added features to detect common avatar configuration mistakes and to display an optimization summary, making AAO's effects easy to see at a glance.
 ```
 
 Image idea:
@@ -239,9 +213,11 @@ Image idea:
 JP:
 ```text
 【バグ報告支援機能追加】
-バグ報告で使用するデータ収集ウィンドウを追加しました。
+バグ報告用のデータ収集ウィンドウを追加しました。
 不具合報告時に必要な情報を簡単に収集できます。
-AAOのバグ報告時に使用していただけるとありがたいです。
+AAO のバグ報告時にぜひご活用ください。
+
+詳しくはこちら => https://vpm.anatawa12.com/avatar-optimizer/ja/docs/bug-report-helper/
 ```
 
 EN:
@@ -249,7 +225,9 @@ EN:
 [Bug report support feature]
 We added a "Bug Report Helper" that collects necessary data for bug reports.
 It makes it easy to collect necessary information when reporting issues.
-It would be helpful if you could use it when reporting AAO bugs.
+Please use it when reporting AAO bugs.
+
+For more: https://vpm.anatawa12.com/avatar-optimizer/ja/docs/bug-report-helper/
 ```
 
 Image idea:
@@ -264,7 +242,7 @@ Image idea:
 
 JP:
 ```text
-これらの新機能に加えて、各種バグ修正や、いくつかのAPI追加が含まれます
+これらに加えて自動BlendShape削除強化などの新機能、各種バグ修正や、いくつかのAPI追加が含まれます。
 
 不具合かも？と思ったら NDMF Discord などで気軽に連絡ください！
 NDMF Discord: https://discord.gg/dV4cVpewmM
@@ -272,7 +250,7 @@ NDMF Discord: https://discord.gg/dV4cVpewmM
 
 EN:
 ```text
-In addition to features, this release includes various bug fixes and some API additions.
+More features such as improved Auto Freeze for BlendShapes, various bug fixes, and some API additions are included in this release.
 
 If something feels off, please reach out on the NDMF Discord!
 NDMF Discord: https://discord.gg/dV4cVpewmM

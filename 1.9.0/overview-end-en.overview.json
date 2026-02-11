@@ -1,0 +1,21 @@
+{
+  "$schema": "../scripts/overview.schema.json",
+  "lang": "en",
+  "title": "More changes are here!",
+  "subtitle": "Please ask us on Discord or others when you found any issues!",
+  "footer": {
+    "label": "Discord (NDMF Discord)",
+    "url": "https://discord.gg/dV4cVpewmM"
+  },
+  "pill": { "text": "AAO 1.9.0" },
+  "bullets": [
+    "Freeze BlendShape supports layer weight animations",
+    "NDMF multiplatform support improved",
+    "Default execution order improved to run late as possible",
+    "Mask Texture Editor is now distinct tool",
+    "MotionTime support for Animator optimization",
+    "Several APIs for external tools added",
+    "Several bug fixes and improvements!"
+  ]
+}
+

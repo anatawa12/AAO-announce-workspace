@@ -1,14 +1,14 @@
 {
   "$schema": "../scripts/image-card.schema.json",
   "subtitle": "Animator最適化がさらに強化",
-  "pill": { "text": "AAO 1.9" },
-  "image": {
-    "path": "image-animator-jp.png",
-    "fit": "cover",
-    "dim": 0.18
-  },
+  "pill": { "text": "AAO 1.9.0" },
   "overlayCaption": {
-    "text": "Entry/Exit → 1D BlendTree の最適化対応増",
+    "text": "直線的なEntry/ExitパターンやGreater/Less条件に対応しました",
     "position": "bottomLeft"
+  },
+  "layout": "split",
+  "compare": {
+    "left": "image-animator-left.png",
+    "right": "image-animator-right.png"
   }
 }

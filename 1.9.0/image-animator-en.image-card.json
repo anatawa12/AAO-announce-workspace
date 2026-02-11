@@ -1,14 +1,14 @@
 {
   "$schema": "../scripts/image-card.schema.json",
-  "subtitle": "Animator optimizations",
-  "pill": { "text": "AAO 1.9" },
-  "image": {
-    "path": "image-animator-en.png",
-    "fit": "cover",
-    "dim": 0.18
-  },
+  "subtitle": "Improved Animator Optimizations",
+  "pill": { "text": "AAO 1.9.0" },
   "overlayCaption": {
-    "text": "Entry/Exit -> 1D BlendTree support expanded",
+    "text": "Linear Entry/Exit patterns and Greater/Less conditions are now supported.",
     "position": "bottomLeft"
+  },
+  "layout": "split",
+  "compare": {
+    "left": "image-animator-left.png",
+    "right": "image-animator-right.png"
   }
 }

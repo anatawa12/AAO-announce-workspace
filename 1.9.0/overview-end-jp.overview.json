@@ -1,0 +1,21 @@
+{
+  "$schema": "../scripts/overview.schema.json",
+  "lang": "en",
+  "title": "さらに多くの改善",
+  "subtitle": "不具合等を見つけた場合は、Discordなどでお気軽にお問い合わせください！",
+  "footer": {
+    "label": "Discord (NDMF Discord)",
+    "url": "https://discord.gg/dV4cVpewmM"
+  },
+  "pill": { "text": "AAO 1.9.0" },
+  "bullets": [
+    "Freeze BlendShapeがレイヤーウェイトアニメーションに対応",
+    "NDMFのマルチプラットフォーム対応が改善",
+    "デフォルトの実行順序が可能な限り遅くなるように改善",
+    "Mask Texture Editorが独立したツールに",
+    "Animator最適化がMotionTimeに対応",
+    "外部ツール向けのいくつかのAPIを追加",
+    "様々なバグ修正と改善！"
+  ]
+}
+

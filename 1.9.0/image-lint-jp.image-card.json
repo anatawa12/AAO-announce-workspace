@@ -1,14 +1,14 @@
 {
   "$schema": "../scripts/image-card.schema.json",
-  "subtitle": "制作支援: Lint / サマリ / バグレポート",
-  "pill": { "text": "AAO 1.9" },
-  "image": {
-    "path": "image-lint-jp.png",
-    "fit": "cover",
-    "dim": 0.18
-  },
+  "subtitle": "ミスの検出と最適化結果表示",
+  "pill": { "text": "AAO 1.9.0" },
   "overlayCaption": {
-    "text": "Linting で一般的なミスを検出",
+    "text": "よくある設定ミスの警告や、最適化結果のサマリが表示されるようになりました",
     "position": "bottomLeft"
+  },
+  "layout": "split",
+  "compare": {
+    "left": "image-lint-left.png",
+    "right": "image-lint-jp-right.png"
   }
 }
