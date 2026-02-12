@@ -22,6 +22,7 @@ AAO: #AvatarOptimizer v1.9.0 をリリースしました！
 
 詳しくはこちら:
 https://vpm.anatawa12.com/avatar-optimizer/ja/docs/changelog/#1.9.0
+(リプライに続きます: 1/3)
 ```
 
 ### Tweet 1 (EN) + Image 1 (overview)
@@ -38,6 +39,7 @@ Key updates:
 
 See details here:
 https://vpm.anatawa12.com/avatar-optimizer/en/docs/changelog/#1.9.0
+(Continued in replies: 1/3)
 ```
 
 Image idea:
@@ -58,6 +60,7 @@ Image idea:
 ### Compressed tweet 1 (for 4 features with 4 images)
 
 ```text
+(2/3)
 - PhysBoneの自動マージ機能追加
 - マテリアル統合が新しく
 - テクスチャ最大サイズ制限機能追加
@@ -70,25 +73,27 @@ AAO のバグ報告時にぜひご活用ください。
 ```
 
 ```text
-- Remove Mesh が Basic Mesh にも対応
+(3/3)
+- Remove MeshがBasic Meshに対応
 - Animator最適化がさらに強化
 - ミスの検出と最適化結果表示
 これらに加えて自動BlendShape削除強化などの新機能、各種バグ修正や、いくつかのAPI追加が含まれます。
 
-不具合かも？と思ったら NDMF Discord などで気軽に連絡ください！
-NDMF Discord: https://discord.gg/dV4cVpewmM
+不具合かも？と思ったら NDMF Discord などで気軽に連絡ください！https://discord.gg/dV4cVpewmM
 ```
 
 ```text
+(2/3)
 - PhysBone auto-merge when not grabbable
 - Revised Merging Materials
 - New Max Texture Size component
 We added a "Bug Report Helper" that collects necessary data for bug reports. 
 Please use it when reporting AAO bugs.
-For more: https://vpm.anatawa12.com/avatar-optimizer/ja/docs/bug-report-helper/
+For more: https://vpm.anatawa12.com/avatar-optimizer/en/docs/bug-report-helper/
 ```
 
 ```text
+(3/3)
 - Remove Mesh now supports Basic Meshes
 - More Animator optimizations
 - Detecting mistakes & optimization results

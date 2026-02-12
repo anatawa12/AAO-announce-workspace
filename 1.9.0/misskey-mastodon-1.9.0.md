@@ -9,6 +9,7 @@
 ```md
 おまたせしました！
 #AvatarOptimizer v1.9.0 をリリースしました！
+(mastodon等の場合画像の一部が省略されてることがあります。リモートの方はオリジナルを参照ください)
 
 ■ 主な新機能 / 変更点
 - Animator最適化がさらに強化（Complete Graph -> Entry/Exit 最適化、Entry/Exit -> 1D BlendTree 対応拡大）
@@ -17,7 +18,8 @@
 - 掴める PhysBone が無い場合、PhysBone を自動でマージ
 - Remove Mesh 系が Basic Mesh にも一部対応
 - 新: Merge Material（lilToon / ToonStandard 等対応）＋ Max Texture Size
-- Lint 機能（よくあるパフォーマンス低下ミス検出）／最適化結果表示／バグ報告用データ収集ウィンドウ
+- Lint 機能（よくあるパフォーマンス低下ミス検出）／最適化結果表示
+- バグ報告用データ収集ウィンドウ (https://vpm.anatawa12.com/avatar-optimizer/ja/docs/bug-report-helper/)
 - 開発者向け: RemoveMeshByMask の Component API / MergePhysBone の公開 API 等
 - 各種バグ修正
 
@@ -30,6 +32,7 @@ NDMF Discord: https://discord.gg/dV4cVpewmM
 
 Thanks for waiting!
 I've released #AvatarOptimizer v1.9.0!
+(Images may be cropped on Mastodon instances; please refer to the original if you're remote)
 
 ■ What's new
 - Stronger Animator optimizations (Complete Graph -> Entry/Exit optimization, broader Entry/Exit -> 1D BlendTree coverage)
@@ -38,7 +41,8 @@ I've released #AvatarOptimizer v1.9.0!
 - Auto-merge PhysBones when no "grabbable" PhysBone is detected
 - Remove Mesh components now support Basic Meshes (in some cases)
 - New "Merge Material" (supports lilToon / ToonStandard / others) + Max Texture Size component
-- Minimal linting, optimization summary (console), and a data-collection window for bug reports
+- Minimal linting, optimization summary (console)
+- a data-collection window for bug reports (https://vpm.anatawa12.com/avatar-optimizer/en/docs/bug-report-helper/)
 - For developers: Component API for RemoveMeshByMask, public API for MergePhysBone, etc.
 - Various bug fixes
 
