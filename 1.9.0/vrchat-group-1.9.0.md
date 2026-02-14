@@ -22,7 +22,7 @@ AAO: Avatar Optimizer v1.9.0 をリリースしました！
 不具合かも？と思ったら NDMF Discord などで連絡ください。
 NDMF Discord: https://discord.gg/dV4cVpewmM
 
-（案内）VRChat Group での告知は **機能追加リリースのみ** にしています。
+（案内）VRChat Group での告知は機能追加リリースのみにしています。
 
 ---
 
@@ -45,5 +45,5 @@ Details here: https://vpm.anatawa12.com/avatar-optimizer/en/docs/changelog/#1.9.
 If something seems wrong, please report it on the NDMF Discord:
 NDMF Discord: https://discord.gg/dV4cVpewmM
 
-(Info) On VRChat Group, we only announce **feature releases**.
+On VRChat Group, we only announce feature releases.
 ```
