@@ -18,6 +18,12 @@ type OverviewInput = {
   pill?: { text?: string };
   footer?: { label: string; url: string };
   bullets: string[];
+  scales?: {
+    headingArea?: number;
+    title?: number;
+    subtitle?: number;
+    pill?: number;
+  }
 };
 
 const args = parseArgs(Deno.args, {
@@ -49,10 +55,16 @@ if (!data?.title || !data?.subtitle || !Array.isArray(data?.bullets) || data.bul
 const pillText = data.pill?.text ?? "Highlights";
 const footerText = data.footer ? `${data.footer.label}: ${data.footer.url}` : "";
 
+const headingAreaScale = data.scales?.headingArea ?? 1;
+const titleScale = data.scales?.title ?? headingAreaScale;
+const subtitleScale = data.scales?.subtitle ?? headingAreaScale;
+const pillScale = data.scales?.pill ?? 1;
+
 // Pill sizing (auto)
-const pillH = 48;
-const pillRx = 24;
-const pillFontSize = 28;
+const pillH = 48 * pillScale;
+const pillRx = 24 * pillScale;
+const pillFontSize = 28 * pillScale;
+const pillTextOffsetY = 34 * pillScale; // baseline from pill top
 const pillPadX = 22;
 const pillMinW = 140;
 const pillMaxW = 520;
@@ -65,10 +77,16 @@ const H = 900;
 const card = { x: 110, y: 90, w: 1380, h: 720, r: 28 };
 
 // Header block
-const titleY = 210;
-const subtitleY = 270;
-const pillY = 305;
-const bulletsTopY = 380; // group translate Y
+const subtitleLines = data.subtitle.split("\n");
+
+const titleFontSize = 86 * titleScale;
+const subtitleFontSize = 38 * subtitleScale;
+const subtitleLineHeight = 38 * subtitleScale + 10; // font size + line gap
+
+const titleY = 90 + 40 + 80 * titleScale;
+const subtitleY = titleY + 25 * headingAreaScale + 35 * subtitleScale;
+const pillY = subtitleY + 35 * headingAreaScale + (subtitleLines.length - 1) * subtitleLineHeight;
+const bulletsTopY = pillY + pillH + 27 * headingAreaScale; // group translate Y
 
 // Bullets area inside card: from bulletsTopY to card bottom with some padding.
 const bulletsAreaTop = bulletsTopY;
@@ -80,8 +98,7 @@ const n = data.bullets.length;
 
 // Choose spacing to fit; keep it in a nice range.
 const maxSpacing = 72;
-const minSpacing = 56;
-const spacing = clamp(Math.floor(bulletsAreaHeight / Math.max(1, n - 1)), minSpacing, maxSpacing);
+const spacing = clamp(Math.floor(bulletsAreaHeight / Math.max(1, n - 1)), 0, maxSpacing);
 
 // With chosen spacing, compute total height; if too tall (can happen when n is huge), reduce font size.
 let bulletFontSize = 40;
@@ -116,9 +133,9 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
       <feDropShadow dx="0" dy="10" stdDeviation="18" flood-color="#000" flood-opacity="0.35"/>
     </filter>
     <style>
-      .title { font: 700 86px "Gen Jyuu Gothic", sans-serif; fill: #e9eefc; }
-      .subtitle { font: 600 38px "Gen Jyuu Gothic", sans-serif; fill: #b9c3de; }
-      .pill { font: 700 28px "Gen Jyuu Gothic", sans-serif; fill: #0b1220; }
+      .title { font: 700 ${titleFontSize}px "Gen Jyuu Gothic", sans-serif; fill: #e9eefc; }
+      .subtitle { font: 600 ${subtitleFontSize}px "Gen Jyuu Gothic", sans-serif; fill: #b9c3de; }
+      .pill { font: 700 ${pillFontSize}px "Gen Jyuu Gothic", sans-serif; fill: #0b1220; }
       .bullet { font: 700 ${bulletFontSize}px "Gen Jyuu Gothic", sans-serif; fill: #e9eefc; }
       .footer { font: 600 26px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8fa0c9; }
     </style>
@@ -128,10 +145,15 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
   <rect x="${card.x}" y="${card.y}" width="${card.w}" height="${card.h}" rx="${card.r}" fill="#3A3A3A" opacity="0.92" filter="url(#shadow)"/>
 
   <text x="170" y="${titleY}" class="title">${escapeXml(data.title)}</text>
-  <text x="170" y="${subtitleY}" class="subtitle">${escapeXml(data.subtitle)}</text>
+  ${
+    subtitleLines.map((_, idx) => {
+      const y = subtitleY + idx * subtitleLineHeight;
+      return `<text x="170" y="${y}" class="subtitle">${escapeXml(subtitleLines[idx])}</text>`;
+    }).join("\n")
+  }
 
   <rect x="170" y="${pillY}" width="${pillW}" height="${pillH}" rx="${pillRx}" fill="#8ED1C2"/>
-  <text x="${170 + pillW / 2}" y="339" text-anchor="middle" class="pill">${escapeXml(pillText)}</text>
+  <text x="${170 + pillW / 2}" y="${pillY + pillTextOffsetY}" text-anchor="middle" class="pill">${escapeXml(pillText)}</text>
 
   <g transform="translate(170, ${bulletsTopY})">
 ${bulletsSvg}

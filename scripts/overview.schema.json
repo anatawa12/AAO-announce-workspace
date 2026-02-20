@@ -33,6 +33,16 @@
       "type": "array",
       "minItems": 1,
       "items": {"type": "string"}
+    },
+    "scales": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "headingArea": {"type": "number", "default": 1.0},
+        "title": {"type": "number", "default": 1.0},
+        "subtitle": {"type": "number", "default": 1.0},
+        "pill": {"type": "number", "default": 1.0}
+      }
     }
   }
 }

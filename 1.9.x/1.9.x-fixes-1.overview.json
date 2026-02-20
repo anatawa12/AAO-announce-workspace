@@ -1,0 +1,28 @@
+{
+  "$schema": "../scripts/overview.schema.json",
+  "lang": "en",
+  "title": "AAO: Avatar Optimizer 1.9.x fixes",
+  "subtitle": "アバターをより良く最適化するため、更新をお願いします。\nバグ調査にご協力いただきありがとうございます！",
+  "footer": {
+    "label": "changelog",
+    "url": "https://vpm.anatawa12.com/avatar-optimizer/en/docs/changelog/"
+  },
+  "pill": {
+    "text": "Fixes included in 1.9.x"
+  },
+  "scales": {
+    "headingArea": 0.8,
+    "subtitle": 0.7,
+    "pill": 0.85
+  },
+  "bullets": [
+    "BlendShapeのアニメーションが揃っていないと誤検知する問題",
+    "マシュマロPBが壊れる問題",
+    "PhysBoneが誤って有効化される問題",
+    "マテリアルの切り替えアニメーションが壊れる問題",
+    "lilToonのAudioLinkが壊れる問題",
+    "MaxTextureSizeがAndroid向けでエラーになる問題",
+    "一部のParameterDriverやアニメーションが壊れる問題",
+    "その他、様々なバグ修正"
+  ]
+}
