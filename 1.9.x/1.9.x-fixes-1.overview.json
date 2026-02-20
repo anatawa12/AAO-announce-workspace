@@ -2,13 +2,13 @@
   "$schema": "../scripts/overview.schema.json",
   "lang": "en",
   "title": "AAO: Avatar Optimizer 1.9.x fixes",
-  "subtitle": "アバターをより良く最適化するため、更新をお願いします。\nバグ調査にご協力いただきありがとうございます！",
+  "subtitle": "アバターをより良く、適切に最適化するため、更新をお願いします。\nバグ調査にご協力いただきありがとうございます！",
   "footer": {
     "label": "changelog",
     "url": "https://vpm.anatawa12.com/avatar-optimizer/en/docs/changelog/"
   },
   "pill": {
-    "text": "Fixes included in 1.9.x"
+    "text": "Fixes in 1.9.1\u20131.9.6"
   },
   "scales": {
     "headingArea": 0.8,
