@@ -1,0 +1,22 @@
+{
+  "$schema": "../scripts/overview.schema.json",
+  "lang": "jp",
+  "title": "ALCOM 1.1.6",
+  "subtitle": "お待たせしました！ALCOMの新リリースです！",
+  "footer": {
+    "label": "changelog",
+    "url": "https://github.com/vrc-get/vrc-get/blob/master/CHANGELOG-gui.md#116---2026-06-02"
+  },
+  "pill": {
+    "text": "Improvements in ALCOM 1.1.6"
+  },
+  "bullets": [
+    "非表示リポジトリのパッケージを探しやすいように",
+    "リポジトリの並び替え機能の追加",
+    "設定ファイルの破損耐性の向上",
+    "システムインストールに対応",
+    "デフォルト設定でのバックアップで圧縮を有効に",
+    "いくつかの UnityPackage との互換性向上",
+    "その他、様々な機能改善、不具合の修正、安全性の向上"
+  ]
+}
