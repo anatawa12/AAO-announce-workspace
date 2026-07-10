@@ -1,0 +1,21 @@
+{
+  "$schema": "../scripts/overview.schema.json",
+  "lang": "jp",
+  "title": "ALCOM 1.1.7",
+  "subtitle": "ALCOMの新リリースです！お早めに更新ください！",
+  "footer": {
+    "label": "changelog",
+    "url": "https://github.com/vrc-get/vrc-get/blob/master/CHANGELOG-gui.md#117---2026-07-10"
+  },
+  "pill": {
+    "text": "Improvements in ALCOM 1.1.7"
+  },
+  "bullets": [
+    "Linux 版の一部が壊れていた問題を修正",
+    "壊れたリポジトリでエラーになる問題を修正",
+    "テンプレートの複製機能を追加",
+    "プロジェクトの追加日で並び替えできるように",
+    "Windows / Linux ARM 環境の試験的サポート",
+    "その他、様々な機能改善、不具合の修正、安全性の向上"
+  ]
+}
