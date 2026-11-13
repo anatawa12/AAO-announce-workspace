@@ -177,7 +177,13 @@ function renderBullets(lines: string[], opts: {
     const cy = opts.startCy + idx * opts.step;
     const ty = cy + (opts.textBaselineOffset - opts.startCy);
     // Note: no XML comments containing "--".
-    return `    <circle cx="16" cy="${cy}" r="${opts.dotR}" fill="${opts.dotColor}"/>
-    <text x="${opts.textX}" y="${ty}" class="bullet">${escapeXml(line)}</text>`;
+    let lineSvg = ''
+    if (!line.startsWith("nodot:")) {
+      lineSvg += `    <circle cx="16" cy="${cy}" r="${opts.dotR}" fill="${opts.dotColor}"/>\n`;
+    } else {
+      line = line.substring("nodot:".length)
+    }
+    lineSvg += `    <text x="${opts.textX}" y="${ty}" class="bullet">${escapeXml(line)}</text>`;
+    return lineSvg;
   }).join("\n\n");
 }
