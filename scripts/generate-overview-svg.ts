@@ -9,7 +9,7 @@
  */
 
 import { parseArgs } from "jsr:@std/cli/parse-args";
-import { escapeXml, clamp, estimateTextWidth } from "./svg-common.ts";
+import { escapeXml, clamp, estimateTextWidth, renderWatermark, type Watermark } from "./svg-common.ts";
 
 type OverviewInput = {
   lang?: "jp" | "en";
@@ -18,6 +18,7 @@ type OverviewInput = {
   pill?: { text?: string };
   footer?: { label: string; url: string };
   bullets: string[];
+  watermark?: Watermark;
   scales?: {
     headingArea?: number;
     title?: number;
@@ -160,6 +161,8 @@ ${bulletsSvg}
   </g>
 
   ${footerText ? `<text x="110" y="865" class="footer">${escapeXml(footerText)}</text>` : ""}
+
+${renderWatermark(data.watermark, W, H)}
 </svg>
 `;
 

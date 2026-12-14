@@ -25,6 +25,11 @@
         "url": { "type": "string" }
       }
     },
+    "watermark": {
+      "type": "string",
+      "enum": ["draft"],
+      "description": "Watermark tiled over the whole image. draft: \"DRAFT\"."
+    },
     "layout": {
       "type": "string",
       "enum": ["single", "split", "triple"],

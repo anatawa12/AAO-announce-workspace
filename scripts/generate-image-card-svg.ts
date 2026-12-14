@@ -25,6 +25,8 @@ import {
   renderCaption,
   computeCaptionPlacement,
   estimateTextWidth,
+  renderWatermark,
+  type Watermark,
 } from "./svg-common.ts";
 
 // ---- Config ----
@@ -71,6 +73,7 @@ type Config = {
   settings?: ImageSpec;
   overlayCaption?: { text?: string; position?: "topLeft" | "topRight" | "bottomLeft" | "bottomRight" };
   size?: { width?: number; height?: number };
+  watermark?: Watermark;
   output?: string;
 };
 
@@ -361,6 +364,8 @@ ${arrowSvg}
   ${capSvg}
 
   ${cfg.footer ? `<text x="110" y="${outH - 35}" class="footer">${escapeXml(footerText)}</text>` : ""}
+
+${renderWatermark(cfg.watermark, outW, outH)}
 </svg>
 `;
 

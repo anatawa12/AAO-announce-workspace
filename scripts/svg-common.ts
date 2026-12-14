@@ -119,3 +119,30 @@ export function computeCaptionPlacement(pos: string, a: { x: number; y: number; 
       return { x: a.x + m, y: a.y + a.h - m, anchor: "start" as const, bottom: true as const };
   }
 }
+
+export type Watermark = "draft";
+
+const watermarkTexts: Record<Watermark, string> = {
+  draft: "DRAFT",
+};
+
+export function renderWatermark(watermark: Watermark | undefined, w: number, h: number): string {
+  if (!watermark) return "";
+  const text = watermarkTexts[watermark];
+  if (!text) throw new Error(`Unknown watermark: ${watermark}`);
+  const fontSize = 64;
+  const angle = -20;
+  const stepX = estimateTextWidth(text, fontSize) + 160;
+  const stepY = 220;
+  const diag = Math.ceil(Math.hypot(w, h));
+  const rows: string[] = [];
+  for (let row = 0, y = -diag / 2; y <= diag / 2; row++, y += stepY) {
+    const offset = (row % 2) * (stepX / 2);
+    for (let x = -diag / 2 - offset; x <= diag / 2; x += stepX) {
+      rows.push(`    <text x="${x.toFixed(1)}" y="${y.toFixed(1)}">${escapeXml(text)}</text>`);
+    }
+  }
+  return `  <g transform="translate(${w / 2}, ${h / 2}) rotate(${angle})" opacity="0.18" fill="#ff6b6b" font-family="&quot;Gen Jyuu Gothic&quot;, sans-serif" font-weight="800" font-size="${fontSize}" pointer-events="none">
+${rows.join("\n")}
+  </g>`;
+}
